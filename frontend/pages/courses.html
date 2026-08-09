@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Khóa học — CourseHub</title>
+    <link rel="canonical" href="http://localhost:5003/courses" />
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --text: #101828;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --success: #12b76a;
+        --warning: #f79009;
+        --danger: #f04438;
+        --radius: 16px;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.93);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 66px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #818cf8, #4f46e5);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #fff;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav-links a {
+        padding: 9px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #344054;
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 700;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(79, 70, 229, 0.2);
+      }
+      .btn-outline {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #344054;
+      }
+      .btn-danger {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 24px;
+      }
+      .page-head {
+        padding: 36px 0 6px;
+      }
+      .page-head h1 {
+        margin: 0 0 6px;
+        font-size: 30px;
+        letter-spacing: -0.02em;
+      }
+      .page-head p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 20px 0;
+      }
+      .toolbar input,
+      .toolbar select {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13px;
+        outline: none;
+        background: #fff;
+      }
+      .toolbar input:focus,
+      .toolbar select:focus {
+        border-color: var(--primary);
+      }
+      .toolbar .spacer {
+        flex: 1;
+      }
+      .course-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        padding-bottom: 60px;
+      }
+      .course-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: 0.2s;
+        display: flex;
+        flex-direction: column;
+      }
+      .course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(16, 24, 40, 0.1);
+      }
+      .cc-thumb {
+        height: 120px;
+        display: grid;
+        place-items: center;
+        font-size: 38px;
+        font-weight: 900;
+        color: #fff;
+        position: relative;
+      }
+      .cc-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .cc-body h3 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+      .cc-meta {
+        display: flex;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .cc-price {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--primary);
+      }
+      .cc-progress {
+        height: 6px;
+        background: #eef0f3;
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 10px 0 6px;
+      }
+      .cc-progress span {
+        display: block;
+        height: 100%;
+        background: var(--primary);
+        border-radius: 99px;
+      }
+      .cc-capacity {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .cc-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border-radius: 999px;
+        padding: 5px 9px;
+        font-size: 10px;
+        font-weight: 750;
+      }
+      .badge.success {
+        background: #ecfdf3;
+        color: #067647;
+      }
+      .badge.warning {
+        background: #fffaeb;
+        color: #b54708;
+      }
+      .badge.full {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .empty {
+        text-align: center;
+        padding: 60px;
+        color: var(--muted);
+        grid-column: 1/4;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #101828;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.3);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: 0.25s;
+        z-index: 999;
+        max-width: 350px;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.error {
+        background: var(--danger);
+      }
+      @media (max-width: 960px) {
+        .course-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .course-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-links a {
+          font-size: 12px;
+          padding: 8px 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="/"
+          ><div class="logo">C</div>
+          CourseHub</a
+        >
+        <div class="nav-links">
+          <a href="/">Trang chủ</a>
+          <a href="/courses">Khóa học</a>
+          <a class="btn btn-outline" href="/login" id="loginLink">Đăng nhập</a>
+          <a
+            class="btn btn-primary"
+            href="/dashboard"
+            id="dashLink"
+            style="display: none"
+            >Dashboard</a
+          >
+        </div>
+      </nav>
+    </header>
+    <div class="container">
+      <div class="page-head">
+        <h1>Tất cả khóa học</h1>
+        <p>
+          Chọn khóa học phù hợp với bạn — mỗi khóa có nhiều lớp sáng, chiều,
+          tối.
+        </p>
+      </div>
+      <div class="toolbar">
+        <input
+          id="search"
+          placeholder="🔍 Tìm khóa học..."
+          style="min-width: 260px"
+        />
+        <span style="color: var(--muted); font-size: 12px" id="count"></span>
+      </div>
+      <div class="course-grid" id="grid"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+      const API = {
+        async req(m, u, b) {
+          const o = { method: m, credentials: "include", headers: {} };
+          if (b !== undefined) {
+            o.headers["Content-Type"] = "application/json";
+            o.body = JSON.stringify(b);
+          }
+          try {
+            const r = await fetch(u, o),
+              t = await r.text();
+            let j;
+            try {
+              j = JSON.parse(t);
+            } catch {
+              j = { status: r.ok, data: t };
+            }
+            if (!r.ok && !j.status && !j.success)
+              throw Object.assign(new Error(j.message || "Lỗi server"), {
+                status: r.status,
+              });
+            return {
+              ok: j.status === true || j.success === true || r.ok,
+              data: j.data ?? j.total ?? j,
+              message: j.message || "",
+            };
+          } catch (e) {
+            throw e;
+          }
+        },
+        get(u) {
+          return this.req("GET", u);
+        },
+      };
+      const fmt = (n) => (n ?? 0).toLocaleString("vi-VN") + "đ";
+      const grad = [
+        "linear-gradient(135deg,#4f46e5,#7c3aed)",
+        "linear-gradient(135deg,#0ea5e9,#2563eb)",
+        "linear-gradient(135deg,#f59e0b,#ef4444)",
+        "linear-gradient(135deg,#10b981,#0d9488)",
+        "linear-gradient(135deg,#ec4899,#8b5cf6)",
+        "linear-gradient(135deg,#64748b,#334155)",
+      ];
+      const init = (n = "") =>
+        n
+          .split(" ")
+          .slice(-2)
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase();
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      function toast(m, t = "success") {
+        const x = document.getElementById("toast");
+        x.textContent = m;
+        x.className = "toast show " + t;
+        clearTimeout(x._tm);
+        x._tm = setTimeout(() => (x.className = "toast"), 3200);
+      }
+      let all = [];
+      async function load() {
+        const grid = document.getElementById("grid");
+        grid.innerHTML = '<div class="empty">Đang tải...</div>';
+        try {
+          const { data } = await API.get("/course/courses");
+          all = Array.isArray(data) ? data : [];
+          render();
+        } catch {
+          grid.innerHTML =
+            '<div class="empty">⚠️ Không thể tải dữ liệu. <button class="btn btn-outline" onclick="load()">Thử lại</button></div>';
+        }
+      }
+      function render() {
+        const q = (document.getElementById("search").value || "").toLowerCase();
+        const list = all.filter((c) => !q || c.name.toLowerCase().includes(q));
+        document.getElementById("count").textContent =
+          list.length + " khóa học";
+        const grid = document.getElementById("grid");
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty">Không tìm thấy khóa học</div>';
+          return;
+        }
+        grid.innerHTML = list
+          .map((c, i) => {
+            const pct = c.max_student
+              ? Math.min(
+                  100,
+                  Math.round((c.current_student / c.max_student) * 100),
+                )
+              : 0;
+            const badge =
+              c.full_student || c.current_student >= c.max_student
+                ? '<span class="badge full">Đã đủ lớp</span>'
+                : pct >= 90
+                  ? '<span class="badge warning">Gần đầy</span>'
+                  : '<span class="badge success">Còn chỗ</span>';
+            return `<article class="course-card"><div class="cc-thumb" style="background:${grad[i % grad.length]}">${esc(init(c.name))}</div><div class="cc-body"><h3>${esc(c.name)}</h3><div class="cc-meta"><span>👥 ${c.max_student} chỗ</span><span>📅 Linh hoạt</span></div><div class="cc-price">${fmt(c.price)}</div><div class="cc-progress"><span style="width:${pct}%"></span></div><div class="cc-capacity">${c.current_student}/${c.max_student} học viên (${pct}%)</div><div class="cc-foot">${badge}<a class="btn btn-outline btn-sm" href="/course-detail?id=${c.id}">Xem chi tiết</a></div></div></article>`;
+          })
+          .join("");
+      }
+      document.getElementById("search").addEventListener("input", render);
+      const u = sessionStorage.getItem("ch_user");
+      if (u) {
+        document.getElementById("loginLink").style.display = "none";
+        document.getElementById("dashLink").style.display = "inline-flex";
+      }
+      load();
+    </script>
+  </body>
+</html>

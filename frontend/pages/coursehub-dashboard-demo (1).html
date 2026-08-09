@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourseHub — Dashboard Demo</title>
+<style>
+:root{
+  --bg:#f5f7fb;--surface:#fff;--surface-2:#f8fafc;--text:#101828;--muted:#667085;
+  --line:#e6eaf0;--primary:#4f46e5;--primary-soft:#eef2ff;--success:#12b76a;
+  --success-soft:#ecfdf3;--warning:#f79009;--warning-soft:#fffaeb;--danger:#f04438;
+  --danger-soft:#fef3f2;--radius:16px;--sidebar:252px;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit} button{cursor:pointer}
+.app{min-height:100vh;display:flex}.sidebar{width:var(--sidebar);background:#101828;color:#d0d5dd;position:fixed;inset:0 auto 0 0;padding:20px 14px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:8px 10px 24px;color:white;font-weight:800;font-size:18px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#818cf8,#4f46e5);display:grid;place-items:center;font-weight:900}
+.workspace{margin:0 4px 20px;padding:12px;background:#182230;border:1px solid #263445;border-radius:12px}
+.workspace small{display:block;color:#98a2b3;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.workspace strong{font-size:13px;color:#fff}
+.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#98a2b3;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:11px;align-items:center;font-size:13px}
+.nav button:hover,.nav button.active{background:#1d2939;color:#fff}.icon{width:18px;text-align:center;opacity:.9}
+.nav-section{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#667085;padding:17px 12px 6px}
+.sidebar-footer{margin-top:auto;border-top:1px solid #253142;padding-top:14px}.mini-user{display:flex;gap:10px;align-items:center;padding:8px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#dbe4ff;color:#3730a3;display:grid;place-items:center;font-weight:700;font-size:12px}
+.mini-user div:last-child{min-width:0}.mini-user strong{display:block;color:#fff;font-size:12px}.mini-user span{font-size:10px;color:#98a2b3}
+.main{margin-left:var(--sidebar);width:calc(100% - var(--sidebar))}.topbar{height:70px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:4}
+.crumb{font-size:13px;color:var(--muted)}.crumb strong{color:var(--text)}
+.top-actions{display:flex;align-items:center;gap:10px}.role-select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;font-size:12px;color:#344054}
+.circle-btn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:10px}.content{padding:30px;max-width:1500px;margin:auto}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:25px}.eyebrow{font-size:12px;color:var(--primary);font-weight:700;margin-bottom:6px}.hero h1{font-size:28px;letter-spacing:-.03em;margin:0 0 6px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.primary{border:0;background:var(--primary);color:white;border-radius:10px;padding:10px 15px;font-weight:700;font-size:12px;box-shadow:0 5px 14px rgba(79,70,229,.2)}.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:650;color:#344054}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.kpi{padding:18px}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.kpi-icon{width:34px;height:34px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:15px}.kpi-value{font-size:27px;font-weight:800;letter-spacing:-.03em;margin:13px 0 5px}.delta{font-size:11px;color:var(--success);font-weight:700}.delta.neutral{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.45fr .9fr;gap:18px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel-title{font-weight:800;font-size:14px}.panel-sub{font-size:11px;color:var(--muted);margin-top:3px}.panel-actions{display:flex;gap:7px}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:640px}.table th{font-size:10px;color:#98a2b3;text-align:left;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:9px 8px;border-bottom:1px solid var(--line)}.table td{padding:13px 8px;border-bottom:1px solid #f0f2f5;font-size:12px}.table tr:last-child td{border-bottom:0}.course-name{font-weight:750}.muted{color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:750}.badge.success{background:var(--success-soft);color:#067647}.badge.warning{background:var(--warning-soft);color:#b54708}.badge.danger{background:var(--danger-soft);color:#b42318}.badge.info{background:var(--primary-soft);color:#4338ca}
+.progress{height:6px;background:#eef0f3;border-radius:99px;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:var(--primary);border-radius:99px}
+.side-stack{display:grid;gap:18px}.activity{display:grid;gap:14px}.activity-item{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:start}.activity-dot{width:30px;height:30px;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;font-size:12px}.activity-text{font-size:11px;line-height:1.45}.activity-text strong{font-size:12px}.activity-time{font-size:10px;color:#98a2b3}
+.schedule{display:grid;gap:9px}.schedule-item{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:var(--surface-2);border:1px solid #eef0f4;border-radius:11px}.schedule-main strong{font-size:12px}.schedule-main span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.time{font-size:11px;font-weight:800;color:#344054}
+.chart{height:205px;display:flex;align-items:flex-end;gap:12px;padding:10px 3px 4px;border-bottom:1px solid var(--line)}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}.bar{width:100%;max-width:34px;background:linear-gradient(180deg,#818cf8,#4f46e5);border-radius:7px 7px 3px 3px;min-height:8px}.bar-label{font-size:9px;color:#98a2b3}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}
+.student-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.attendance-ring{display:flex;align-items:center;gap:20px}.ring{width:108px;height:108px;border-radius:50%;background:conic-gradient(var(--primary) 0 88%,#edf0f5 88% 100%);display:grid;place-items:center;position:relative}.ring:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;background:#fff}.ring strong{position:relative;z-index:1;font-size:20px}.att-copy strong{font-size:20px}.att-copy p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.course-list{display:grid;gap:10px}.course-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.course-thumb{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#e0e7ff,#c7d2fe);display:grid;place-items:center;color:#3730a3;font-weight:900;font-size:11px}.course-row main{flex:1}.course-row strong{font-size:12px}.course-row span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.student-grid{grid-template-columns:1fr}}
+@media(max-width:760px){:root{--sidebar:0px}.sidebar{display:none}.main{margin-left:0;width:100%}.topbar{padding:0 16px}.content{padding:20px 15px}.hero{align-items:flex-start;gap:15px;flex-direction:column}.hero h1{font-size:24px}.kpis{grid-template-columns:1fr 1fr}.kpi-value{font-size:22px}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}.top-actions .circle-btn{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">C</div> CourseHub</div>
+  <div class="workspace"><small>Workspace</small><strong>Course Management</strong></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sidebar-footer">
+    <div class="mini-user"><div class="avatar">NA</div><div><strong>Nguyễn An</strong><span id="roleLabel">Administrator</span></div></div>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="crumb">Workspace / <strong id="crumb">Dashboard</strong></div>
+  <div class="top-actions">
+    <select class="role-select" id="roleSelect">
+      <option value="admin">Admin view</option><option value="staff">Staff view</option><option value="student">Student view</option>
+    </select>
+    <button class="circle-btn">⌕</button><button class="circle-btn">◔</button>
+  </div>
+</header>
+<section class="content" id="content"></section>
+</main>
+</div>
+<script>
+const data={
+ admin:{
+  title:"Good morning, An 👋",sub:"Here’s what’s happening across your learning platform today.",cta:"+ New course",
+  nav:["Dashboard","Users","Students","Staff","Admins","Courses","Classes","Student Classes","Attendance"],
+  kpis:[["Total users","1,248","+8.2% this month","◉"],["Students","1,104","+6.4% this month","◌"],["Staff","96","+2 new this month","♙"],["Courses","42","+5.1% this month","▣"]],
+  tableTitle:"Course performance",tableSub:"Enrollment and capacity across active courses",
+  rows:[["Java Core","12 classes","186 / 240","78%","success"],["Web Development","8 classes","142 / 180","79%","success"],["UI/UX Design","6 classes","118 / 150","79%","success"],["Python Advanced","4 classes","108 / 120","90%","warning"],["Data Structures","3 classes","89 / 90","99%","danger"]],
+  activities:[["＋","New course","Java Core was created","8 min ago"],["↻","Role updated","Trần Minh → Staff","34 min ago"],["✓","Class created","WEBDEV-02-E is now active","1 hr ago"],["!","Capacity alert","PYTHON-04-E is almost full","2 hrs ago"]],
+  schedule:[["JAVACORE-05-M","12 students · Morning","09:00"],["WEBDEV-02-E","18 students · Evening","18:30"],["UIUX-03-A","16 students · Afternoon","14:00"]]
+ },
+ staff:{
+  title:"Operations overview",sub:"Monitor courses, classes, students and attendance from one place.",cta:"+ New class",
+  nav:["Dashboard","Courses","Classes","Students","Attendance"],
+  kpis:[["Total courses","42","+5.1% this month","▣"],["Total classes","86","+7 active this week","◫"],["Total students","1,104","+6.4% this month","◌"],["Full classes","6","Needs attention","!"]],
+  tableTitle:"Classes needing attention",tableSub:"Prioritize capacity and operational issues",
+  rows:[["Python Advanced","PYTHON-04-E","29 / 30","97%","warning"],["Java Core","JAVACORE-08-A","25 / 25","100%","danger"],["Web Development","WEBDEV-05-M","24 / 30","80%","success"],["UI/UX Design","UIUX-03-E","21 / 25","84%","success"],["Data Structures","DS-02-M","18 / 20","90%","warning"]],
+  activities:[["✓","Attendance","JAVACORE-05-M marked present","12 min ago"],["＋","New class","WEBDEV-06-E created","41 min ago"],["✎","Course updated","Python Advanced price updated","1 hr ago"],["!","Capacity alert","2 classes reached capacity","2 hrs ago"]],
+  schedule:[["JAVACORE-05-M","25 students · Morning","09:00"],["WEBDEV-02-E","24 students · Evening","18:30"],["PYTHON-04-E","29 students · Evening","19:00"]]
+ },
+ student:{
+  title:"Welcome back, An 👋",sub:"Keep your learning streak going. Here’s your progress at a glance.",cta:"Browse courses",
+  nav:["Dashboard","Courses","Classes","My Courses","Attendance","Profile"],
+  kpis:[["Enrolled courses","3","1 course in progress","▣"],["Current classes","2","Next class today","◫"],["Sessions attended","18","of 20 sessions","✓"],["Absences","2","90% attendance","!"]],
+  tableTitle:"My learning",tableSub:"Your active courses and current classes",
+  rows:[["Java Core","JAVACORE-05-M","12 / 25 students","Morning","success"],["Web Development","WEBDEV-02-E","18 / 30 students","Evening","success"],["UI/UX Design","UIUX-03-A","16 / 25 students","Afternoon","success"]],
+  activities:[["✓","Attendance","You attended Java Core","Today · 09:00"],["→","Next class","Web Development starts at 18:30","Today"],["!","Attendance","1 absence recorded this week","2 days ago"],["★","Recommendation","Explore Python Advanced","3 days ago"]],
+  schedule:[["JAVACORE-05-M","Java Core · 25 students","09:00"],["WEBDEV-02-E","Web Development · 18 students","18:30"],["UIUX-03-A","UI/UX Design · 16 students","14:00"]]
+ }
+};
+function iconFor(role){return role==="student"?"◌":"▣"}
+function renderNav(role){
+ document.getElementById("nav").innerHTML='<div class="nav-section">Main</div>'+data[role].nav.map((x,i)=>`<button class="${i===0?"active":""}"><span class="icon">${i===0?"⌂":iconFor(role)}</span>${x}</button>`).join("");
+}
+function render(role){
+ const d=data[role]; document.getElementById("roleLabel").textContent=role==="admin"?"Administrator":role==="staff"?"Staff":"Student";
+ document.getElementById("crumb").textContent="Dashboard"; renderNav(role);
+ const k=d.kpis.map(x=>`<article class="card kpi"><div class="kpi-top"><span>${x[0]}</span><span class="kpi-icon">${x[3]}</span></div><div class="kpi-value">${x[1]}</div><span class="delta ${x[2].includes("Needs")?"neutral":""}">${x[2]}</span></article>`).join("");
+ const rows=d.rows.map(r=>`<tr><td><div class="course-name">${r[0]}</div><span class="muted">${r[1]}</span></td><td><strong>${r[2]}</strong><div class="progress"><span style="width:${parseInt(r[3])}%"></span></div></td><td><span class="badge ${r[4]}">${r[4]==="danger"?"Full":r[4]==="warning"?"Near capacity":"Healthy"}</span></td><td><button class="secondary">View</button></td></tr>`).join("");
+ const activities=d.activities.map(a=>`<div class="activity-item"><div class="activity-dot">${a[0]}</div><div class="activity-text"><strong>${a[1]}</strong><br>${a[2]}</div><div class="activity-time">${a[3]}</div></div>`).join("");
+ const schedule=d.schedule.map(s=>`<div class="schedule-item"><div class="schedule-main"><strong>${s[0]}</strong><span>${s[1]}</span></div><div class="time">${s[2]}</div></div>`).join("");
+ const chart=[52,68,61,78,72,91,84,96].map((v,i)=>`<div class="bar-col"><div class="bar" style="height:${v}%"></div><div class="bar-label">W${i+1}</div></div>`).join("");
+ document.getElementById("content").innerHTML=`
+  <div class="hero"><div><div class="eyebrow">${role.toUpperCase()} DASHBOARD</div><h1>${d.title}</h1><p>${d.sub}</p></div><button class="primary">${d.cta}</button></div>
+  <div class="kpis">${k}</div>
+  <div class="${role==="student"?"student-grid":"grid"}">
+   <div class="card panel">
+    <div class="panel-head"><div><div class="panel-title">${d.tableTitle}</div><div class="panel-sub">${d.tableSub}</div></div><div class="panel-actions"><button class="secondary">Filter</button><button class="secondary">View all</button></div></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>${role==="student"?"Course":"Course / Class"}</th><th>${role==="student"?"Class / capacity":"Enrollment"}</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+   </div>
+   <div class="side-stack">
+    <div class="card panel"><div class="panel-head"><div><div class="panel-title">${role==="student"?"Attendance":"Enrollment trend"}</div><div class="panel-sub">${role==="student"?"Your attendance across active courses":"Last 8 weeks"}</div></div></div>
+      ${role==="student"?`<div class="attendance-ring"><div class="ring"><strong>90%</strong></div><div class="att-copy"><strong>18 / 20</strong><p>Sessions attended<br>2 absences recorded</p></div></div>`:`<div class="chart">${chart}</div>`}
+    </div>
+    <div class="card panel"><div class="panel-head"><div><div class="panel-title">Today’s schedule</div><div class="panel-sub">Upcoming classes</div></div></div><div class="schedule">${schedule}</div></div>
+   </div>
+  </div>
+  <div class="card panel" style="margin-top:18px"><div class="panel-head"><div><div class="panel-title">Recent activity</div><div class="panel-sub">Latest changes across the workspace</div></div><button class="secondary">See all</button></div><div class="activity">${activities}</div></div>`;
+}
+document.getElementById("roleSelect").addEventListener("change",e=>render(e.target.value));
+render("admin");
+</script>
+</body>
+</html>

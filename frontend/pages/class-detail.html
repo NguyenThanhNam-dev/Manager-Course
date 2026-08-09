@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chi tiết lớp học — CourseHub</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --text: #101828;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --success: #12b76a;
+        --warning: #f79009;
+        --danger: #f04438;
+        --radius: 16px;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.93);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 66px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #818cf8, #4f46e5);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #fff;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav-links a {
+        padding: 9px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #344054;
+        text-decoration: none;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 700;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(79, 70, 229, 0.2);
+      }
+      .btn-outline {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #344054;
+      }
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 28px 24px 70px;
+      }
+      .hero {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 26px;
+        margin-bottom: 22px;
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: 26px;
+      }
+      .hero .code {
+        color: var(--primary);
+        font-weight: 800;
+      }
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 13px;
+        margin: 20px 0;
+      }
+      .meta-box {
+        background: #f8faff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px;
+        text-align: center;
+      }
+      .meta-box b {
+        display: block;
+        font-size: 17px;
+        margin-bottom: 2px;
+      }
+      .meta-box span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      h2 {
+        font-size: 19px;
+        margin: 24px 0 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 13px 16px;
+        text-align: left;
+        font-size: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #f8faff;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: inline-grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 12px;
+        margin-right: 10px;
+        vertical-align: middle;
+      }
+      .progress {
+        height: 8px;
+        background: #eef0f3;
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .progress span {
+        display: block;
+        height: 100%;
+        background: var(--primary);
+        border-radius: 99px;
+      }
+      .badge {
+        display: inline-flex;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 10.5px;
+        font-weight: 750;
+      }
+      .badge.success {
+        background: #ecfdf3;
+        color: #067647;
+      }
+      .badge.warning {
+        background: #fffaeb;
+        color: #b54708;
+      }
+      .badge.full {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .badge.blue {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .empty {
+        text-align: center;
+        padding: 47px;
+        color: var(--muted);
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #101828;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.3);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: 0.25s;
+        z-index: 999;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.error {
+        background: var(--danger);
+      }
+      @media (max-width: 760px) {
+        .meta-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="/"
+          ><div class="logo">C</div>
+          CourseHub</a
+        >
+        <div class="nav-links"><a href="/courses">← Khóa học</a></div>
+      </nav>
+    </header>
+    <div class="container">
+      <div class="hero" id="hero"></div>
+      <h2>👥 Danh sách học viên</h2>
+      <table id="table">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Học viên</th>
+            <th>Sinh viên ID</th>
+            <th>Vào lớp lúc</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+      const API = {
+        async req(m, u) {
+          try {
+            const r = await fetch(u, { method: m, credentials: "include" }),
+              t = await r.text();
+            let j;
+            try {
+              j = JSON.parse(t);
+            } catch {
+              j = { status: r.ok, data: t };
+            }
+            const ok = j.success === true || j.status === true || r.ok;
+            if (!ok) throw new Error(j.message || "Lỗi server");
+            return {
+              ok,
+              data: j.data ?? j.total ?? j,
+              message: j.message || "",
+            };
+          } catch (e) {
+            throw e;
+          }
+        },
+        get(u) {
+          return this.req("GET", u);
+        },
+      };
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const SHIFT = {
+        morning: "☀️ Sáng",
+        afternoon: "🌤 Chiều",
+        evening: "🌙 Tối",
+      };
+      const DAYS = { "2-4-7": "T2-T4-T7", "3-5-7": "T3-T5-T7" };
+      const fmt = (n) => n ?? 0 + "";
+      function toast(m, t = "success") {
+        const x = document.getElementById("toast");
+        x.textContent = m;
+        x.className = "toast show " + t;
+        clearTimeout(x._tm);
+        x._tm = setTimeout(() => (x.className = "toast"), 3200);
+      }
+      const code = new URLSearchParams(location.search).get("code");
+      const initials = (n) =>
+        String(n || "")
+          .split(" ")
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase();
+      async function load() {
+        try {
+          const c = (await API.get("/class/code/" + encodeURIComponent(code)))
+            .data;
+          const pct = c.max_student
+            ? Math.min(
+                100,
+                Math.round((c.current_student / c.max_student) * 100),
+              )
+            : 0;
+          document.getElementById("hero").innerHTML =
+            `<h1>Lớp <span class="code">${esc(c.class_code)}</span></h1><div class="meta-grid"><div class="meta-box"><b>${DAYS[c.day] || esc(c.day)}</b><span>Lịch học</span></div><div class="meta-box"><b>${SHIFT[c.shift] || esc(c.shift)}</b><span>Ca học</span></div><div class="meta-box"><b>${esc(c.start_date)}</b><span>Bắt đầu</span></div><div class="meta-box"><b>${esc(c.end_date)}</b><span>Kết thúc</span></div></div><div class="progress"><span style="width:${pct}%"></span></div><div style="font-size:12px;color:var(--muted);margin-top:7px">Sĩ số: ${c.current_student}/${c.max_student} (${pct}%)</div>`;
+          const r = await API.get("/student-in-class/");
+          const all = Array.isArray(r.data) ? r.data : [];
+          const list = all.filter((s) => s.class_code === c.class_code);
+          const tb = document.getElementById("tbody");
+          if (!list.length) {
+            tb.innerHTML =
+              '<tr><td colspan="4" class="empty">Lớp chưa có học viên nào.</td></tr>';
+            return;
+          }
+          tb.innerHTML = list
+            .map(
+              (s, i) =>
+                `<tr><td>${i + 1}</td><td><span class="avatar">${esc(initials(s.fullname))}</span>${esc(s.fullname)}</td><td>#${s.student_id}</td><td>${esc(String(s.created_at || "").slice(0, 10))}</td></tr>`,
+            )
+            .join("");
+        } catch (e) {
+          toast(e.message || "Không thể tải dữ liệu", "error");
+          document.getElementById("hero").innerHTML =
+            '<div class="empty">Không tìm thấy lớp học</div>';
+        }
+      }
+      load();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Staff Dashboard — CourseHub</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --text: #101828;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --success: #12b76a;
+        --danger: #f04438;
+        --warning: #f79009;
+        --radius: 16px;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 250px;
+        background: #111827;
+        color: #cbd5e1;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        flex-shrink: 0;
+      }
+      .sb-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        color: #fff;
+        font-size: 17px;
+        padding: 6px 10px;
+        margin-bottom: 20px;
+        text-decoration: none;
+      }
+      .sb-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #818cf8, #4f46e5);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #fff;
+      }
+      .sb-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 13px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 0;
+        background: none;
+        color: #cbd5e1;
+        text-align: left;
+        width: 100%;
+      }
+      .sb-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+      .sb-item.active {
+        background: var(--primary);
+        color: #fff;
+      }
+      .sb-foot {
+        margin-top: auto;
+        padding: 12px 13px;
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .main {
+        flex: 1;
+        padding: 30px 34px;
+        max-width: 1200px;
+      }
+      .page-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+      }
+      .page-head h1 {
+        margin: 0 0 5px;
+        font-size: 25px;
+      }
+      .page-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 26px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stat b {
+        display: block;
+        font-size: 26px;
+        margin-bottom: 3px;
+      }
+      .stat span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .card h4 {
+        margin: 0 0 6px;
+        font-size: 15.5px;
+      }
+      .card .sub {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-flex;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 10.5px;
+        font-weight: 750;
+      }
+      .badge.success {
+        background: #ecfdf3;
+        color: #067647;
+      }
+      .badge.warning {
+        background: #fffaeb;
+        color: #b54708;
+      }
+      .badge.full {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .badge.blue {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .badge.gray {
+        background: #f2f4f7;
+        color: #475467;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 15px;
+        font-weight: 700;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.15s;
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-outline {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #344054;
+      }
+      .btn-danger {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+      .btn-warn {
+        background: #fffaeb;
+        color: #b54708;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #f8faff;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .toolbar input,
+      .toolbar select {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13px;
+        outline: none;
+        min-width: 180px;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(16, 24, 40, 0.5);
+        display: none;
+        place-items: center;
+        z-index: 100;
+      }
+      .modal.show {
+        display: grid;
+      }
+      .modal-box {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        width: min(520px, 92vw);
+        max-height: 88vh;
+        overflow: auto;
+      }
+      .modal-box h3 {
+        margin: 0 0 16px;
+      }
+      .form-row {
+        display: grid;
+        gap: 4px;
+        margin-bottom: 13px;
+      }
+      .form-row label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #344054;
+      }
+      .form-row input,
+      .form-row select {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13px;
+        outline: none;
+      }
+      .form-row input:focus,
+      .form-row select:focus {
+        border-color: var(--primary);
+      }
+      .autocomplete {
+        position: relative;
+      }
+      .autocomplete .results {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        max-height: 220px;
+        overflow: auto;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.12);
+        z-index: 50;
+        display: none;
+      }
+      .autocomplete .results.show {
+        display: block;
+      }
+      .autocomplete .results div {
+        padding: 9px 12px;
+        font-size: 13px;
+        cursor: pointer;
+        border-bottom: 1px solid var(--line);
+      }
+      .autocomplete .results div:last-child {
+        border-bottom: 0;
+      }
+      .autocomplete .results div:hover,
+      .autocomplete .results div.active {
+        background: var(--primary-soft);
+      }
+      .autocomplete .results .empty {
+        padding: 14px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .selected-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+      .selected-chip button {
+        border: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+        font-size: 14px;
+        line-height: 1;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #101828;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.3);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: 0.25s;
+        z-index: 999;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.error {
+        background: var(--danger);
+      }
+      .empty {
+        text-align: center;
+        padding: 42px;
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .sidebar {
+          width: 70px;
+          padding: 18px 8px;
+        }
+        .sb-item span.txt {
+          display: none;
+        }
+        .sb-brand span {
+          display: none;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid2,
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+        .main {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="sb-brand" href="/"
+        ><div class="sb-logo">C</div>
+        <span>CourseHub</span></a
+      >
+      <button class="sb-item active" data-view="dash">
+        <span>📊</span><span class="txt">Dashboard</span>
+      </button>
+      <button class="sb-item" data-view="courses">
+        <span>📚</span><span class="txt">Khóa học</span>
+      </button>
+      <button class="sb-item" data-view="classes">
+        <span>🏫</span><span class="txt">Lớp học</span>
+      </button>
+      <button class="sb-item" data-view="students">
+        <span>👥</span><span class="txt">Học viên</span>
+      </button>
+      <button class="sb-item" data-view="attendance">
+        <span>✅</span><span class="txt">Điểm danh</span>
+      </button>
+      <div class="sb-foot">
+        <button class="sb-item" id="logoutBtn" style="padding: 8px 13px">
+          🚪 <span class="txt">Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+    <div class="main">
+      <div id="view-dash">
+        <div class="page-head">
+          <div>
+            <h1>Dashboard nhân viên</h1>
+            <p id="hello">Xin chào!</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <b id="stClasses">0</b><span>Tổng lớp học</span>
+          </div>
+          <div class="stat">
+            <b id="stStudents">0</b><span>Học viên theo học</span>
+          </div>
+          <div class="stat"><b id="stCourses">0</b><span>Khóa học</span></div>
+          <div class="stat"><b id="stFull">0</b><span>Lớp đã đầy</span></div>
+        </div>
+        <h3 style="margin: 0 0 14px">Danh sách lớp gần đây</h3>
+        <div id="dashClasses"></div>
+      </div>
+      <div id="view-courses" style="display: none">
+        <div class="page-head">
+          <div>
+            <h1>Quản lý khóa học</h1>
+            <p>Tạo, sửa, xóa khóa học</p>
+          </div>
+          <button class="btn" onclick="openCourseModal()">
+            + Tạo khóa học
+          </button>
+        </div>
+        <div class="toolbar">
+          <input id="courseSearch" placeholder="🔍 Tìm khóa học..." />
+        </div>
+        <div id="courseList"></div>
+      </div>
+      <div id="view-classes" style="display: none">
+        <div class="page-head">
+          <div>
+            <h1>Quản lý lớp học</h1>
+            <p>class_code do hệ thống tự sinh</p>
+          </div>
+          <button class="btn" onclick="openClassModal()">+ Tạo lớp học</button>
+        </div>
+        <div class="toolbar">
+          <select id="classFilter">
+            <option value="">-- Tất cả khóa học --</option>
+          </select>
+        </div>
+        <div id="classList"></div>
+      </div>
+      <div id="view-students" style="display: none">
+        <div class="page-head">
+          <div>
+            <h1>Quản lý học viên</h1>
+            <p>Ghép học viên vào lớp và xem đăng ký</p>
+          </div>
+          <button class="btn" onclick="openEnrollModal()">
+            + Ghép học viên
+          </button>
+        </div>
+        <div id="studentList"></div>
+      </div>
+      <div id="view-attendance" style="display: none">
+        <div class="page-head">
+          <h1>Quản lý điểm danh</h1>
+          <p>Chọn lớp → chọn buổi học → điểm danh học viên</p>
+        </div>
+        <div class="card" style="display: block">
+          <div
+            style="
+              display: flex;
+              gap: 14px;
+              flex-wrap: wrap;
+              align-items: flex-end;
+            "
+          >
+            <div style="flex: 1; min-width: 240px">
+              <label style="font-size: 12px; font-weight: 700">Chọn lớp *</label
+              ><select
+                id="attClassSelect"
+                onchange="onAttendanceClassChange()"
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid var(--line);
+                  border-radius: 10px;
+                  margin-top: 4px;
+                "
+              >
+                <option value="">-- Chọn lớp --</option>
+              </select>
+            </div>
+            <div
+              id="attSessionWrap"
+              style="flex: 1; min-width: 240px; display: none"
+            >
+              <label style="font-size: 12px; font-weight: 700"
+                >Chọn buổi học</label
+              ><select
+                id="attSessionSelect"
+                onchange="onAttendanceSessionChange()"
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid var(--line);
+                  border-radius: 10px;
+                  margin-top: 4px;
+                "
+              >
+                <option value="">-- Chọn buổi học --</option>
+              </select>
+            </div>
+            <button
+              class="btn btn-outline"
+              onclick="createSessionToday()"
+              title="Tạo buổi học hôm nay cho lớp đã chọn"
+            >
+              ➕ Tạo buổi hôm nay
+            </button>
+          </div>
+        </div>
+        <div id="attStudentsWrap" style="display: none">
+          <div id="attStudentsBox"></div>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal" id="modal">
+      <div class="modal-box" id="modalBox"></div>
+    </div>
+    <script>
+      const API = {
+        async req(m, u, b) {
+          const o = { method: m, credentials: "include", headers: {} };
+          if (b !== undefined) {
+            o.headers["Content-Type"] = "application/json";
+            o.body = JSON.stringify(b);
+          }
+          const r = await fetch(u, o),
+            t = await r.text();
+          let j;
+          try {
+            j = JSON.parse(t);
+          } catch {
+            j = { status: r.ok, data: t };
+          }
+          const ok = j.success === true || j.status === true || r.ok;
+          if (!ok) throw new Error(j.message || "Lỗi server");
+          return { ok, data: j.data ?? j.total ?? j, message: j.message || "" };
+        },
+        get(u) {
+          return this.req("GET", u);
+        },
+        post(u, b) {
+          return this.req("POST", u, b);
+        },
+        put(u, b) {
+          return this.req("PUT", u, b);
+        },
+        del(u, b) {
+          return this.req("DELETE", u, b);
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const SHIFT = {
+        morning: "☀️ Sáng",
+        afternoon: "🌤 Chiều",
+        evening: "🌙 Tối",
+      };
+      const DAYS = { "2-4-7": "T2-T4-T7", "3-5-7": "T3-T5-T7" };
+      const toast = (m, t = "success") => {
+        const x = $("toast");
+        x.textContent = m;
+        x.className = "toast show " + t;
+        clearTimeout(x._tm);
+        x._tm = setTimeout(() => (x.className = "toast"), 3200);
+      };
+      const vnd = (n) => (Number(n) || 0).toLocaleString("vi-VN") + "đ";
+      let user,
+        courses = [],
+        classes = [];
+      function switchView(v) {
+        document
+          .querySelectorAll(".sb-item")
+          .forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+        ["dash", "courses", "classes", "students", "attendance"].forEach(
+          (x) => ($("view-" + x).style.display = x === v ? "block" : "none"),
+        );
+        if (v === "dash") loadDash();
+        if (v === "courses") loadCourses();
+        if (v === "classes") loadClasses();
+        if (v === "students") loadStudents();
+        if (v === "attendance") loadAttendance();
+      }
+      document
+        .querySelectorAll(".sb-item[data-view]")
+        .forEach((b) =>
+          b.addEventListener("click", () => switchView(b.dataset.view)),
+        );
+      function modal(html) {
+        $("modalBox").innerHTML = html;
+        $("modal").classList.add("show");
+      }
+      function closeModal() {
+        $("modal").classList.remove("show");
+      }
+      $("modal").addEventListener("click", (e) => {
+        if (e.target === $("modal")) closeModal();
+      });
+      async function loadDash() {
+        try {
+          const [cl, co] = await Promise.all([
+            API.get("/class/"),
+            API.get("/course/courses"),
+          ]);
+          classes = Array.isArray(cl.data) ? cl.data : [];
+          courses = Array.isArray(co.data) ? co.data : [];
+          $("stClasses").textContent = classes.length;
+          $("stCourses").textContent = courses.length;
+          const si = await API.get("/student-in-class/");
+          const recs = Array.isArray(si.data) ? si.data : [];
+          $("stStudents").textContent = new Set(
+            recs.map((r) => r.student_id),
+          ).size;
+          $("stFull").textContent = classes.filter(
+            (c) => c.current_student >= c.max_student,
+          ).length;
+          $("dashClasses").innerHTML =
+            classes
+              .slice(0, 6)
+              .map(
+                (c) =>
+                  `<div class="card"><div><h4>${esc(c.class_code)}</h4><div class="sub">📅 ${DAYS[c.day] || esc(c.day)} · ${SHIFT[c.shift] || esc(c.shift)} · ${c.current_student}/${c.max_student} học viên</div></div><a class="btn btn-outline btn-sm" href="/class-detail?code=${esc(c.class_code)}">Xem</a></div>`,
+              )
+              .join("") || '<div class="empty">Chưa có lớp học.</div>';
+        } catch {}
+        $("hello").textContent =
+          "Xin chào, " + (user.fullname || user.username) + "! 👋";
+      }
+      async function loadCourses() {
+        courses = (await API.get("/course/courses")).data || [];
+        if (!Array.isArray(courses)) courses = [];
+        renderCourses();
+      }
+      function renderCourses() {
+        const q = ($("courseSearch").value || "").toLowerCase();
+        const list = courses.filter(
+          (c) =>
+            !q ||
+            (c.name || "").toLowerCase().includes(q) ||
+            String(c.id).includes(q),
+        );
+        $("courseList").innerHTML = list.length
+          ? list
+              .map((c) => {
+                const p = c.max_student
+                  ? Math.min(
+                      100,
+                      Math.round((c.current_student / c.max_student) * 100),
+                    )
+                  : 0;
+                return `<div class="card"><div><h4>${esc(c.name)}</h4><div class="sub">💰 ${vnd(c.price)} · 👥 ${c.current_student}/${c.max_student} học viên</div></div><div style="display:flex;gap:10px;align-items:center">${p >= 100 ? '<span class="badge full">Đã đủ</span>' : p >= 90 ? '<span class="badge warning">Gần đầy</span>' : '<span class="badge success">Còn chỗ</span>'}<button class="btn btn-outline btn-sm" onclick="openCourseModal(${c.id})">Sửa</button><button class="btn btn-danger btn-sm" onclick="confirmDeleteCourse(${c.id})">Xóa</button></div></div>`;
+              })
+              .join("")
+          : '<div class="empty">Không tìm thấy khóa học.</div>';
+      }
+      $("courseSearch").addEventListener("input", renderCourses);
+      function openCourseModal(id) {
+        const c = id ? courses.find((x) => x.id === id) : null;
+        modal(`<h3>${c ? "Sửa" : "Tạo"} khóa học</h3>
+<div class="form-row"><label>Tên khóa học *</label><input id="f_name" value="${esc(c?.name || "")}" placeholder="VD: Java Core"></div>
+<div class="grid2"><div class="form-row"><label>Giá (VNĐ) *</label><input id="f_price" type="number" value="${c?.price ?? ""}" placeholder="3000000"></div>
+<div class="form-row"><label>Số lượng tối đa *</label><input id="f_max" type="number" value="${c?.max_student ?? ""}" placeholder="40"></div></div>
+<div class="form-row"><label>Số học viên hiện tại</label><input id="f_current" type="number" value="${c?.current_student ?? 0}"></div>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal()">Hủy</button><button class="btn" onclick="saveCourse(${id || "null"})">Lưu</button></div>`);
+      }
+      async function saveCourse(id) {
+        const name = $("f_name").value.trim(),
+          price = $("f_price").value,
+          max = $("f_max").value,
+          current = $("f_current").value;
+        if (!name || !price || !max) {
+          toast("Vui lòng nhập đầy đủ thông tin", "error");
+          return;
+        }
+        const body = {
+          name,
+          price: Number(price),
+          max_student: Number(max),
+          current_student: Number(current || 0),
+        };
+        try {
+          if (id) {
+            await API.put("/course/courses", { id, ...body });
+            toast("Cập nhật khóa học thành công");
+          } else {
+            await API.post("/course/courses", body);
+            toast("Tạo khóa học thành công");
+          }
+          closeModal();
+          loadCourses();
+        } catch (e) {
+          toast(e.message || "Thất bại", "error");
+        }
+      }
+      async function confirmDeleteCourse(id) {
+        const c = courses.find((x) => x.id === id);
+        modal(
+          `<h3>Xác nhận xóa khóa học</h3><p style="color:var(--muted);font-size:13px;margin:0 0 16px">Bạn có chắc muốn xóa <b>${esc(c?.name)}</b>? Hành động này sẽ xóa cascade toàn bộ lớp học thuộc khóa học này và không thể hoàn tác.</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal()">Hủy</button><button class="btn btn-danger" onclick="deleteCourse(${id})">Xóa vĩnh viễn</button></div>`,
+        );
+      }
+      async function deleteCourse(id) {
+        try {
+          await API.del("/course/courses", { id });
+        } catch (e) {
+          toast(e.message || "Xóa thất bại", "error");
+          return;
+        }
+        closeModal();
+        toast("Đã xóa khóa học");
+        loadCourses();
+      }
+      async function loadClasses() {
+        classes = (await API.get("/class/")).data || [];
+        if (!Array.isArray(classes)) classes = [];
+        await loadCourses();
+        const f = $("classFilter");
+        const old = f.value;
+        f.innerHTML =
+          `<option value="">-- Tất cả khóa học --</option>` +
+          courses
+            .map((c) => `<option value="${c.id}">${esc(c.name)}</option>`)
+            .join("");
+        f.value = old;
+        renderClasses();
+      }
+      function renderClasses() {
+        const fid = $("classFilter").value;
+        const list = fid ? classes.filter((c) => c.course_id == fid) : classes;
+        $("classList").innerHTML = list.length
+          ? list
+              .map((c) => {
+                const p = c.max_student
+                  ? Math.min(
+                      100,
+                      Math.round((c.current_student / c.max_student) * 100),
+                    )
+                  : 0;
+                return `<div class="card"><div><h4>${esc(c.class_code)}</h4><div class="sub">📅 ${DAYS[c.day] || esc(c.day)} · ${SHIFT[c.shift] || esc(c.shift)} · 🗓 ${esc(c.start_date)} → ${esc(c.end_date)}<br>👥 ${c.current_student}/${c.max_student} học viên</div></div><div style="display:flex;gap:10px;align-items:center">${p >= 100 ? '<span class="badge full">Đã đủ</span>' : '<span class="badge success">Còn chỗ</span>'}<a class="btn btn-outline btn-sm" href="/class-detail?code=${esc(c.class_code)}">Xem</a><button class="btn btn-outline btn-sm" onclick="openClassModal(${c.id})">Sửa</button><button class="btn btn-danger btn-sm" onclick="confirmDeleteClass(${c.id})">Xóa</button></div></div>`;
+              })
+              .join("")
+          : '<div class="empty">Chưa có lớp học.</div>';
+      }
+      $("classFilter").addEventListener("change", renderClasses);
+      function openClassModal(id) {
+        const c = id ? classes.find((x) => x.id === id) : null;
+        modal(`<h3>${c ? "Sửa" : "Tạo"} lớp học</h3>
+<p style="color:var(--muted);font-size:12px;margin:-8px 0 14px">Mã lớp (class_code) sẽ do hệ thống tự sinh.</p>
+<div class="form-row"><label>Khóa học *</label><select id="f_course">${courses.map((x) => `<option value="${x.id}" ${c && c.course_id == x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
+<div class="grid2"><div class="form-row"><label>Max học viên *</label><input id="f_max" type="number" value="${c?.max_student ?? 30}"></div>
+<div class="form-row"><label>Hiện tại</label><input id="f_current" type="number" value="${c?.current_student ?? 0}"></div></div>
+<div class="grid2"><div class="form-row"><label>Ngày học *</label><select id="f_day"><option value="2-4-7" ${c?.day === "2-4-7" ? "selected" : ""}>T2-T4-T7</option><option value="3-5-7" ${c?.day === "3-5-7" ? "selected" : ""}>T3-T5-T7</option></select></div>
+<div class="form-row"><label>Ca học *</label><select id="f_shift"><option value="morning" ${c?.shift === "morning" ? "selected" : ""}>☀️ Sáng</option><option value="afternoon" ${c?.shift === "afternoon" ? "selected" : ""}>🌤 Chiều</option><option value="evening" ${c?.shift === "evening" ? "selected" : ""}>🌙 Tối</option></select></div></div>
+<div class="grid2"><div class="form-row"><label>Ngày bắt đầu *</label><input id="f_start" type="date" value="${c?.start_date || ""}"></div>
+<div class="form-row"><label>Ngày kết thúc *</label><input id="f_end" type="date" value="${c?.end_date || ""}"></div></div>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal()">Hủy</button><button class="btn" onclick="saveClass(${id || "null"})">Lưu</button></div>`);
+      }
+      async function saveClass(id) {
+        const body = {
+          course_id: $("f_course").value,
+          max_student: $("f_max").value,
+          current_student: $("f_current").value || 0,
+          day: $("f_day").value,
+          shift: $("f_shift").value,
+          start_date: $("f_start").value,
+          end_date: $("f_end").value,
+        };
+        if (
+          !body.course_id ||
+          !body.max_student ||
+          !body.day ||
+          !body.start_date ||
+          !body.end_date
+        ) {
+          toast("Vui lòng nhập đầy đủ thông tin", "error");
+          return;
+        }
+        try {
+          if (id) {
+            await API.put("/class/" + id, body);
+            toast("Cập nhật lớp thành công");
+          } else {
+            await API.post("/class/", body);
+            toast("Tạo lớp thành công");
+          }
+          closeModal();
+          loadClasses();
+        } catch (e) {
+          toast(e.message || "Thất bại", "error");
+        }
+      }
+      async function confirmDeleteClass(id) {
+        const c = classes.find((x) => x.id === id);
+        modal(
+          `<h3>Xác nhận xóa lớp</h3><p style="color:var(--muted);font-size:13px;margin:0 0 16px">Xóa lớp <b>${esc(c?.class_code)}</b>? Hành động này không thể hoàn tác.</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal()">Hủy</button><button class="btn btn-danger" onclick="deleteClass(${id})">Xóa</button></div>`,
+        );
+      }
+      async function deleteClass(id) {
+        try {
+          await API.del("/class/" + id);
+        } catch {}
+        closeModal();
+        toast("Đã xóa lớp");
+        loadClasses();
+      }
+      async function loadStudents() {
+        const si = await API.get("/student-in-class/");
+        const recs = Array.isArray(si.data) ? si.data : [];
+        if (!recs.length) {
+          $("studentList").innerHTML =
+            '<div class="empty">Chưa có học viên nào đăng ký.</div>';
+          return;
+        }
+        const classMap = {};
+        for (const r of recs) {
+          if (!classMap[r.class_code]) {
+            try {
+              classMap[r.class_code] = (
+                await API.get("/class/code/" + encodeURIComponent(r.class_code))
+              ).data;
+            } catch {}
+          }
+        }
+        $("studentList").innerHTML =
+          `<table><thead><tr><th>ID</th><th>Học viên</th><th>Lớp</th><th>Khóa học</th><th>Thao tác</th></tr></thead><tbody>` +
+          recs
+            .map((r) => {
+              const cl = classMap[r.class_code];
+              const co = cl ? courses.find((c) => c.id === cl.course_id) : null;
+              return `<tr><td>${r.id}</td><td>${esc(r.fullname)}</td><td>${esc(r.class_code)}</td><td>${esc(co?.name || "")}</td><td><button class="btn btn-danger btn-sm" onclick="removeEnroll(${r.id})">Gỡ</button></td></tr>`;
+            })
+            .join("") +
+          `</tbody></table>`;
+      }
+      async function removeEnroll(id) {
+        if (!confirm("Gỡ học viên này khỏi lớp?")) return;
+        try {
+          await API.del("/student-in-class/", { id });
+          toast("Đã gỡ học viên");
+          loadStudents();
+        } catch (e) {
+          toast(e.message || "Thất bại", "error");
+        }
+      }
+      async function openEnrollModal() {
+        await loadCourses();
+        let classOpts = "";
+        if (classes.length)
+          classOpts = classes
+            .map(
+              (c) =>
+                `<option value="${esc(c.class_code)}">${esc(c.class_code)} — ${DAYS[c.day] || c.day} ${SHIFT[c.shift] || c.shift}</option>`,
+            )
+            .join("");
+        modal(`<h3>Ghép học viên vào lớp</h3>
+<div class="form-row"><label>Học viên *</label>
+<div class="autocomplete">
+<input id="e_search" placeholder="Nhập tên hoặc ID học viên..." oninput="onStudentSearch()" autocomplete="off">
+<div class="results" id="e_results"></div>
+</div>
+<div class="selected-chip" id="e_selected" style="display:none"></div>
+</div>
+<div class="form-row"><label>Chọn lớp *</label><select id="e_class">${classOpts || '<option value="">Chưa có lớp nào</option>'}</select></div>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal()">Hủy</button><button class="btn" onclick="doEnroll()">Lưu</button></div>`);
+        $("e_search").focus();
+      }
+      let _searchTm;
+      async function onStudentSearch() {
+        clearTimeout(_searchTm);
+        const box = $("e_results");
+        const q = ($("e_search").value || "").trim();
+        if (!q) {
+          box.classList.remove("show");
+          box.innerHTML = "";
+          return;
+        }
+        _searchTm = setTimeout(async () => {
+          try {
+            const r = await API.get(
+              "/user/search?q=" + encodeURIComponent(q) + "&role=student",
+            );
+            const list = Array.isArray(r.data) ? r.data : [];
+            if (!list.length) {
+              box.innerHTML =
+                '<div class="empty">Không tìm thấy học viên.</div>';
+              box.classList.add("show");
+              return;
+            }
+            box.innerHTML = list
+              .map(
+                (u) =>
+                  `<div data-id="${u.id}" data-name="${esc(
+                    u.fullname,
+                  )}" onclick="selectStudent(this)"><b>#${u.id}</b> — ${esc(
+                    u.fullname,
+                  )}</div>`,
+              )
+              .join("");
+            box.classList.add("show");
+          } catch (e) {
+            toast(e.message || "Lỗi tìm kiếm", "error");
+          }
+        }, 300);
+      }
+      function selectStudent(el) {
+        const id = el.dataset.id,
+          fullname = el.dataset.name;
+        const chip = $("e_selected");
+        chip.innerHTML =
+          "👤 #" +
+          id +
+          " — " +
+          fullname +
+          ' <button onclick="clearSelectedStudent()" title="Bỏ chọn">✕</button>';
+        chip.style.display = "flex";
+        chip.dataset.id = id;
+        chip.dataset.name = fullname;
+        $("e_results").classList.remove("show");
+        $("e_results").innerHTML = "";
+        $("e_search").value = "";
+      }
+      function clearSelectedStudent() {
+        const chip = $("e_selected");
+        chip.style.display = "none";
+        chip.innerHTML = "";
+        delete chip.dataset.id;
+        delete chip.dataset.name;
+      }
+      async function doEnroll() {
+        const chip = $("e_selected");
+        const student_id = chip.dataset.id,
+          fullname = chip.dataset.name,
+          class_code = $("e_class").value;
+        if (!student_id || !fullname || !class_code) {
+          toast("Vui lòng chọn học viên và lớp", "error");
+          return;
+        }
+        try {
+          await API.post("/student-in-class/", {
+            student_id: Number(student_id),
+            class_code,
+            fullname,
+          });
+          toast("Đã ghép học viên vào lớp");
+          closeModal();
+          loadStudents();
+          switchView("students");
+        } catch (e) {
+          toast(e.message || "Thất bại", "error");
+        }
+      }
+      async function loadAttendance() {
+        try {
+          if (!classes.length) {
+            const cl = await API.get("/class/");
+            classes = Array.isArray(cl.data) ? cl.data : [];
+          }
+        } catch {}
+        const sel = $("attClassSelect");
+        const old = sel.value;
+        sel.innerHTML =
+          '<option value="">-- Chọn lớp --</option>' +
+          classes
+            .map(
+              (c) =>
+                `<option value="${esc(c.class_code)}">${esc(c.class_code)} — ${
+                  DAYS[c.day] || esc(c.day)
+                } · ${SHIFT[c.shift] || esc(c.shift)}</option>`,
+            )
+            .join("");
+        sel.value = old;
+        $("attSessionSelect").innerHTML =
+          '<option value="">-- Chọn buổi học --</option>';
+        $("attSessionWrap").style.display = "none";
+        $("attStudentsWrap").style.display = "none";
+        if (sel.value) onAttendanceClassChange();
+      }
+      async function onAttendanceClassChange() {
+        const code = $("attClassSelect").value;
+        const cls = classes.find((c) => c.class_code === code);
+        const sSel = $("attSessionSelect");
+        sSel.innerHTML = '<option value="">-- Chọn buổi học --</option>';
+        $("attStudentsWrap").style.display = "none";
+        if (!cls) {
+          $("attSessionWrap").style.display = "none";
+          return;
+        }
+        $("attSessionWrap").style.display = "block";
+        try {
+          const r = await API.get("/class-sessions/class/" + cls.id);
+          const sessions = Array.isArray(r.data) ? r.data : [];
+          if (sessions.length) {
+            sSel.innerHTML =
+              '<option value="">-- Chọn buổi học --</option>' +
+              sessions
+                .map(
+                  (s) =>
+                    `<option value="${s.id}">Buổi ${s.session_number} — ${esc(
+                      String(s.session_date || "").slice(0, 10),
+                    )} (${SHIFT[s.shift] || esc(s.shift)})</option>`,
+                )
+                .join("");
+          } else {
+            sSel.innerHTML =
+              '<option value="">-- Chưa có buổi, bấm "➕ Tạo buổi hôm nay" --</option>';
+          }
+        } catch (e) {
+          toast(e.message || "Không tải được buổi học", "error");
+        }
+      }
+      async function onAttendanceSessionChange() {
+        const sessionId = $("attSessionSelect").value;
+        const wrap = $("attStudentsWrap");
+        if (!sessionId) {
+          wrap.style.display = "none";
+          return;
+        }
+        const code = $("attClassSelect").value;
+        try {
+          const si = await API.get("/student-in-class/");
+          const recs = Array.isArray(si.data)
+            ? si.data.filter((r) => r.class_code === code)
+            : [];
+          let existing = {};
+          try {
+            const st = await API.get(
+              "/student-status/classSession/" + sessionId,
+            );
+            const list = Array.isArray(st.data) ? st.data : [];
+            for (const x of list) existing[x.student_id] = x;
+          } catch {}
+          if (!recs.length) {
+            $("attStudentsBox").innerHTML =
+              '<div class="empty">Lớp này chưa có học viên (vào mục Học viên để ghép).</div>';
+            wrap.style.display = "block";
+            return;
+          }
+          $("attStudentsBox").innerHTML =
+            '<div class="card" style="display:block"><h4 style="margin:0 0 12px">🎯 Điểm danh lớp ' +
+            esc(code) +
+            " — buổi " +
+            $("attSessionSelect").selectedOptions[0]?.textContent +
+            "</h4><table><thead><tr><th>STT</th><th>Học viên</th><th>Có mặt</th><th>Vắng</th></tr></thead><tbody>" +
+            recs
+              .map((r, i) => {
+                const ex = existing[r.student_id];
+                const isAbsent = ex
+                  ? Boolean(ex.absent === 1 || ex.absent === true)
+                  : false;
+                return `<tr data-sid="${r.student_id}" data-name="${esc(
+                  r.fullname,
+                )}" data-rid="${ex ? ex.id : ""}"><td>${i + 1}</td><td>${esc(
+                  r.fullname,
+                )}</td><td><input type="radio" name="att_${r.student_id}" value="0" ${
+                  !isAbsent ? "checked" : ""
+                }></td><td><input type="radio" name="att_${r.student_id}" value="1" ${
+                  isAbsent ? "checked" : ""
+                }></td></tr>`;
+              })
+              .join("") +
+            '</tbody></table><div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end"><button class="btn" onclick="saveAttendance()">💾 Lưu điểm danh</button></div></div>';
+          wrap.style.display = "block";
+        } catch (e) {
+          toast(e.message || "Lỗi tải danh sách học viên", "error");
+        }
+      }
+      async function createSessionToday() {
+        const code = $("attClassSelect").value;
+        const cls = classes.find((c) => c.class_code === code);
+        if (!cls) {
+          toast("Vui lòng chọn lớp trước", "error");
+          return;
+        }
+        if (!confirm("Tạo buổi học hôm nay cho lớp " + code + "?")) return;
+        const today = new Date().toISOString().slice(0, 10);
+        try {
+          const r = await API.post("/class-sessions/", {
+            class_id: cls.id,
+            session_date: today,
+            shift: cls.shift,
+          });
+          toast("Đã tạo buổi học hôm nay (Buổi " + r.data.session_number + ")");
+          await onAttendanceClassChange();
+          const sSel = $("attSessionSelect");
+          sSel.value = r.data.id;
+          onAttendanceSessionChange();
+        } catch (e) {
+          toast(e.message || "Tạo buổi thất bại", "error");
+        }
+      }
+      async function saveAttendance() {
+        const sessionId = $("attSessionSelect").value;
+        if (!sessionId) {
+          toast("Vui lòng chọn buổi học", "error");
+          return;
+        }
+        const rows = document.querySelectorAll("#attStudentsBox tbody tr");
+        if (!rows.length) {
+          toast("Không có học viên để lưu", "error");
+          return;
+        }
+        const btn = document.querySelector("#attStudentsBox .btn");
+        if (btn) btn.disabled = true;
+        let okCount = 0,
+          failCount = 0;
+        for (const tr of rows) {
+          const sid = tr.dataset.sid;
+          const fullname = tr.dataset.name;
+          const recordId = tr.dataset.rid;
+          const checked = tr.querySelector('input[type="radio"]:checked');
+          const absent = checked ? checked.value === "1" : false;
+          try {
+            if (recordId) {
+              await API.put("/student-status/", { id: recordId, absent });
+            } else {
+              await API.post("/student-status/", {
+                class_sessions_id: Number(sessionId),
+                student_id: Number(sid),
+                fullname,
+                absent,
+              });
+            }
+            okCount++;
+          } catch (e) {
+            failCount++;
+          }
+        }
+        if (btn) btn.disabled = false;
+        if (okCount)
+          toast(
+            "Đã lưu " +
+              okCount +
+              " học viên" +
+              (failCount ? ", lỗi " + failCount : ""),
+          );
+        else toast("Lưu điểm danh thất bại", "error");
+        onAttendanceSessionChange();
+      }
+      $("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("ch_user");
+        location.href = "/login";
+      });
+      (async () => {
+        const raw = sessionStorage.getItem("ch_user");
+        if (!raw) {
+          toast("Vui lòng đăng nhập", "error");
+          setTimeout(() => (location.href = "/login"), 800);
+          return;
+        }
+        user = JSON.parse(raw);
+        if (user.role !== "staff" && user.role !== "admin") {
+          toast("Không có quyền truy cập", "error");
+          setTimeout(() => (location.href = "/dashboard"), 800);
+          return;
+        }
+        loadDash();
+      })();
+    </script>
+  </body>
+</html>

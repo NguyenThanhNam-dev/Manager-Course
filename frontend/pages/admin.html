@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Dashboard — CourseHub</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --text: #101828;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --success: #12b76a;
+        --danger: #f04438;
+        --warning: #f79009;
+        --radius: 16px;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 250px;
+        background: #111827;
+        color: #cbd5e1;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        flex-shrink: 0;
+      }
+      .sb-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        color: #fff;
+        font-size: 17px;
+        padding: 6px 10px;
+        margin-bottom: 20px;
+        text-decoration: none;
+      }
+      .sb-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #818cf8, #4f46e5);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #fff;
+      }
+      .sb-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 13px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 0;
+        background: none;
+        color: #cbd5e1;
+        text-align: left;
+        width: 100%;
+      }
+      .sb-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+      .sb-item.active {
+        background: var(--primary);
+        color: #fff;
+      }
+      .sb-foot {
+        margin-top: auto;
+        padding: 12px 13px;
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .main {
+        flex: 1;
+        padding: 30px 34px;
+        max-width: 1200px;
+      }
+      .page-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+      }
+      .page-head h1 {
+        margin: 0 0 5px;
+        font-size: 25px;
+      }
+      .page-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 26px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stat b {
+        display: block;
+        font-size: 26px;
+        margin-bottom: 3px;
+      }
+      .stat span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-flex;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 10.5px;
+        font-weight: 750;
+      }
+      .badge.success {
+        background: #ecfdf3;
+        color: #067647;
+      }
+      .badge.warning {
+        background: #fffaeb;
+        color: #b54708;
+      }
+      .badge.full {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .badge.blue {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .badge.gray {
+        background: #f2f4f7;
+        color: #475467;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 15px;
+        font-weight: 700;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.15s;
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-outline {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #344054;
+      }
+      .btn-danger {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .toolbar input,
+      .toolbar select {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13px;
+        outline: none;
+        min-width: 180px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #f8faff;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(16, 24, 40, 0.5);
+        display: none;
+        place-items: center;
+        z-index: 100;
+      }
+      .modal.show {
+        display: grid;
+      }
+      .modal-box {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        width: min(520px, 92vw);
+        max-height: 88vh;
+        overflow: auto;
+      }
+      .modal-box h3 {
+        margin: 0 0 16px;
+      }
+      .form-row {
+        display: grid;
+        gap: 4px;
+        margin-bottom: 13px;
+      }
+      .form-row label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #344054;
+      }
+      .form-row input,
+      .form-row select {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13px;
+        outline: none;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #101828;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.3);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: 0.25s;
+        z-index: 999;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.error {
+        background: var(--danger);
+      }
+      .empty {
+        text-align: center;
+        padding: 42px;
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .sidebar {
+          width: 70px;
+          padding: 18px 8px;
+        }
+        .sb-item span.txt,
+        .sb-brand span {
+          display: none;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .main {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="sb-brand" href="/"
+        ><div class="sb-logo">C</div>
+        <span>CourseHub</span></a
+      >
+      <button class="sb-item active" data-view="dash">
+        <span>📊</span><span class="txt">Dashboard</span>
+      </button>
+      <button class="sb-item" data-view="users">
+        <span>👥</span><span class="txt">Người dùng</span>
+      </button>
+      <button class="sb-item" data-view="admins">
+        <span>🛡</span><span class="txt">Quản trị viên</span>
+      </button>
+      <button class="sb-item" data-view="courses">
+        <span>📚</span><span class="txt">Khóa học</span>
+      </button>
+      <button class="sb-item" data-view="classes">
+        <span>🏫</span><span class="txt">Lớp học</span>
+      </button>
+      <div class="sb-foot">
+        <button class="sb-item" id="logoutBtn" style="padding: 8px 13px">
+          🚪 <span class="txt">Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+    <div class="main">
+      <div id="view-dash">
+        <div class="page-head">
+          <div>
+            <h1>Dashboard quản trị</h1>
+            <p id="hello">Xin chào!</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <b id="aUsers">0</b><span>Tổng người dùng</span>
+          </div>
+          <div class="stat"><b id="aStudents">0</b><span>Học viên</span></div>
+          <div class="stat"><b id="aStaff">0</b><span>Nhân viên</span></div>
+          <div class="stat">
+            <b id="aAdmins">0</b><span>Quản trị viên</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="aCourses">0</b><span>Khóa học</span></div>
+          <div class="stat"><b id="aClasses">0</b><span>Lớp học</span></div>
+          <div class="stat"><b id="aFull">0</b><span>Lớp đã đầy</span></div>
+          <div class="stat">
+            <b id="aRevenue">0đ</b><span>Doanh thu dự kiến</span>
+          </div>
+        </div>
+      </div>
+      <div id="view-users" style="display: none">
+        <div class="page-head">
+          <div>
+            <h1>Quản lý người dùng</h1>
+            <p>Xem, sửa, đổi vai trò, xóa người dùng (theo email)</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input id="userSearch" placeholder="🔍 Tìm tên/email..." /><select
+            id="roleFilter"
+          >
+            <option value="">-- Tất cả vai trò --</option>
+            <option value="student">student</option>
+            <option value="staff">staff</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+        <div id="userTable"></div>
+      </div>
+      <div id="view-admins" style="display: none">
+        <div class="page-head">
+          <div>
+            <h1>Danh sách quản trị viên</h1>
+            <p>Xem các tài khoản có vai trò admin</p>
+          </div>
+        </div>
+        <div id="adminTable"></div>
+      </div>
+      <div id="view-courses" style="display: none">
+        <div class="page-head">
+          <div>
+            <h1>Thống kê khóa học</h1>
+            <p>Số học viên và doanh thu theo từng khóa</p>
+          </div>
+        </div>
+        <div id="courseStatTable"></div>
+      </div>
+      <div id="view-classes" style="display: none">
+        <div class="page-head">
+          <div>
+            <h1>Thống kê lớp học</h1>
+            <p>Hiệu suất các lớp học</p>
+          </div>
+        </div>
+        <div id="classStatTable"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal" id="modal">
+      <div class="modal-box" id="modalBox"></div>
+    </div>
+    <script>
+      const API = {
+        async req(m, u, b) {
+          const o = { method: m, credentials: "include", headers: {} };
+          if (b !== undefined) {
+            o.headers["Content-Type"] = "application/json";
+            o.body = JSON.stringify(b);
+          }
+          const r = await fetch(u, o),
+            t = await r.text();
+          let j;
+          try {
+            j = JSON.parse(t);
+          } catch {
+            j = { status: r.ok, data: t };
+          }
+          const ok = j.success === true || j.status === true || r.ok;
+          if (!ok) throw new Error(j.message || "Lỗi server");
+          return { ok, data: j.data ?? j.total ?? j, message: j.message || "" };
+        },
+        get(u) {
+          return this.req("GET", u);
+        },
+        post(u, b) {
+          return this.req("POST", u, b);
+        },
+        put(u, b) {
+          return this.req("PUT", u, b);
+        },
+        del(u, b) {
+          return this.req("DELETE", u, b);
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const toast = (m, t = "success") => {
+        const x = $("toast");
+        x.textContent = m;
+        x.className = "toast show " + t;
+        clearTimeout(x._tm);
+        x._tm = setTimeout(() => (x.className = "toast"), 3200);
+      };
+      const vnd = (n) => (Number(n) || 0).toLocaleString("vi-VN") + "đ";
+      const ROLE_BADGE = {
+        student: '<span class="badge blue">student</span>',
+        staff: '<span class="badge warning">staff</span>',
+        admin: '<span class="badge full">admin</span>',
+      };
+      let user,
+        allUsers = [],
+        courses = [],
+        classes = [];
+      function switchView(v) {
+        document
+          .querySelectorAll(".sb-item")
+          .forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+        ["dash", "users", "admins", "courses", "classes"].forEach(
+          (x) => ($("view-" + x).style.display = x === v ? "block" : "none"),
+        );
+        if (v === "dash") loadDash();
+        if (v === "users") loadUsers();
+        if (v === "admins") loadAdmins();
+        if (v === "courses") loadCourseStat();
+        if (v === "classes") loadClassStat();
+      }
+      document
+        .querySelectorAll(".sb-item[data-view]")
+        .forEach((b) =>
+          b.addEventListener("click", () => switchView(b.dataset.view)),
+        );
+      function modal(html) {
+        $("modalBox").innerHTML = html;
+        $("modal").classList.add("show");
+      }
+      function closeModal() {
+        $("modal").classList.remove("show");
+      }
+      $("modal").addEventListener("click", (e) => {
+        if (e.target === $("modal")) closeModal();
+      });
+      async function loadDash() {
+        try {
+          const [u, cl, co] = await Promise.all([
+            API.get("/admin/auth/users"),
+            API.get("/class/"),
+            API.get("/course/courses"),
+          ]);
+          allUsers = Array.isArray(u.data) ? u.data : [];
+          classes = Array.isArray(cl.data) ? cl.data : [];
+          courses = Array.isArray(co.data) ? co.data : [];
+          $("aUsers").textContent = allUsers.length;
+          $("aStudents").textContent = allUsers.filter(
+            (x) => x.role === "student",
+          ).length;
+          $("aStaff").textContent = allUsers.filter(
+            (x) => x.role === "staff",
+          ).length;
+          $("aAdmins").textContent = allUsers.filter(
+            (x) => x.role === "admin",
+          ).length;
+          $("aCourses").textContent = courses.length;
+          $("aClasses").textContent = classes.length;
+          $("aFull").textContent = classes.filter(
+            (c) => c.current_student >= c.max_student,
+          ).length;
+          $("aRevenue").textContent = vnd(
+            courses.reduce(
+              (s, c) =>
+                s + (Number(c.price) || 0) * (Number(c.current_student) || 0),
+              0,
+            ),
+          );
+        } catch (e) {}
+        $("hello").textContent =
+          "Xin chào, " + (user.fullname || user.username) + "! 👋";
+      }
+      async function loadUsers() {
+        allUsers = (await API.get("/admin/auth/users")).data || [];
+        if (!Array.isArray(allUsers)) allUsers = [];
+        renderUsers();
+      }
+      function renderUsers() {
+        const q = ($("userSearch").value || "").toLowerCase(),
+          rf = $("roleFilter").value;
+        const list = allUsers.filter(
+          (u) =>
+            (!q ||
+              (u.fullname || "").toLowerCase().includes(q) ||
+              (u.email || "").toLowerCase().includes(q) ||
+              String(u.username || "")
+                .toLowerCase()
+                .includes(q)) &&
+            (!rf || u.role === rf),
+        );
+        $("userTable").innerHTML = list.length
+          ? `<table><thead><tr><th>ID</th><th>Họ tên</th><th>Username</th><th>Email</th><th>Vai trò</th><th>Thao tác</th></tr></thead><tbody>` +
+            list
+              .map(
+                (x) =>
+                  `<tr><td>${x.id}</td><td>${esc(x.fullname)}</td><td>${esc(x.username)}</td><td>${esc(x.email)}</td><td>${ROLE_BADGE[x.role] || esc(x.role)}</td><td><button class="btn btn-outline btn-sm" onclick="openRoleModal('${esc(x.email)}')">Đổi vai trò</button> <button class="btn btn-outline btn-sm" onclick="openUserModal('${esc(x.email)}')">Sửa</button> <button class="btn btn-danger btn-sm" onclick="deleteUser('${esc(x.email)}')">Xóa</button></td></tr>`,
+              )
+              .join("") +
+            `</tbody></table>`
+          : '<div class="empty">Không tìm thấy người dùng.</div>';
+      }
+      $("userSearch").addEventListener("input", renderUsers);
+      $("roleFilter").addEventListener("change", renderUsers);
+      function openRoleModal(email) {
+        const x = allUsers.find((u) => u.email === email);
+        modal(`<h3>Đổi vai trò — ${esc(x?.fullname || email)}</h3>
+<div class="form-row"><label>Vai trò mới</label><select id="r_role"><option value="student" ${x?.role === "student" ? "selected" : ""}>student</option><option value="staff" ${x?.role === "staff" ? "selected" : ""}>staff</option><option value="admin" ${x?.role === "admin" ? "selected" : ""}>admin</option></select></div>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal()">Hủy</button><button class="btn" onclick="changeRole('${esc(email)}')">Lưu</button></div>`);
+      }
+      async function changeRole(email) {
+        try {
+          await API.put("/admin/auth/user/role", {
+            email,
+            newRole: $("r_role").value,
+          });
+          toast("Đã đổi vai trò");
+          closeModal();
+          loadUsers();
+          loadDash();
+        } catch (e) {
+          toast(e.message || "Thất bại", "error");
+        }
+      }
+      function openUserModal(email) {
+        const x = allUsers.find((u) => u.email === email);
+        modal(`<h3>Sửa thông tin — ${esc(x?.fullname || email)}</h3>
+<p style="color:var(--muted);font-size:12px;margin:-8px 0 14px">Email <b>${esc(email)}</b> là khóa xác định người dùng.</p>
+<div class="form-row"><label>Họ tên</label><input id="u_name" value="${esc(x?.fullname || "")}"></div>
+<div class="form-row"><label>Username</label><input id="u_username" value="${esc(x?.username || "")}"></div>
+<div class="form-row"><label>Giới tính</label><input id="u_gender" value="${esc(x?.gender || "")}"></div>
+<div class="form-row"><label>Số điện thoại</label><input id="u_phone" value="${esc(x?.number_phone || "")}"></div>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal()">Hủy</button><button class="btn" onclick="saveUser('${esc(email)}')">Lưu</button></div>`);
+      }
+      async function saveUser(email) {
+        const body = {
+          email,
+          fullname: $("u_name").value.trim(),
+          username: $("u_username").value.trim(),
+          gender: $("u_gender").value.trim(),
+          number_phone: $("u_phone").value.trim(),
+        };
+        try {
+          await API.put("/admin/auth/user", body);
+          toast("Đã cập nhật thông tin");
+          closeModal();
+          loadUsers();
+        } catch (e) {
+          toast(e.message || "Thất bại", "error");
+        }
+      }
+      async function deleteUser(email) {
+        if (!confirm("Xóa người dùng có email " + email + "?")) return;
+        try {
+          await API.del("/admin/auth/user/" + encodeURIComponent(email));
+          toast("Đã xóa người dùng");
+          loadUsers();
+          loadDash();
+        } catch (e) {
+          toast(e.message || "Xóa thất bại", "error");
+        }
+      }
+      async function loadAdmins() {
+        const r = await API.get("/admin/auth/admins");
+        const list = Array.isArray(r.data) ? r.data : [];
+        $("adminTable").innerHTML = list.length
+          ? `<table><thead><tr><th>ID</th><th>Họ tên</th><th>Username</th><th>Email</th><th>Thao tác</th></tr></thead><tbody>` +
+            list
+              .map(
+                (x) =>
+                  `<tr><td>${x.id}</td><td>${esc(x.fullname || "")}</td><td>${esc(x.username)}</td><td>${esc(x.email)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteUser('${esc(x.email)}')">Xóa</button></td></tr>`,
+              )
+              .join("") +
+            `</tbody></table>`
+          : '<div class="empty">Chưa có admin nào.</div>';
+      }
+      async function loadCourseStat() {
+        if (!courses.length)
+          try {
+            courses = (await API.get("/course/courses")).data || [];
+          } catch {}
+        $("courseStatTable").innerHTML = courses.length
+          ? `<table><thead><tr><th>ID</th><th>Tên khóa</th><th>Giá</th><th>Học viên</th><th>Doanh thu</th></tr></thead><tbody>` +
+            courses
+              .map(
+                (x) =>
+                  `<tr><td>${x.id}</td><td>${esc(x.name)}</td><td>${vnd(x.price)}</td><td>${x.current_student}</td><td>${vnd(x.price * x.current_student || 0)}</td></tr>`,
+              )
+              .join("") +
+            `</tbody></table>`
+          : '<div class="empty">Chưa có dữ liệu khóa học.</div>';
+      }
+      async function loadClassStat() {
+        if (!classes.length)
+          try {
+            classes = (await API.get("/class/")).data || [];
+          } catch {}
+        $("classStatTable").innerHTML = classes.length
+          ? `<table><thead><tr><th>ID</th><th>Mã lớp</th><th>Khóa</th><th>Học viên</th><th>Trạng thái</th></tr></thead><tbody>` +
+            classes
+              .map((x) => {
+                const co = courses.find((c) => c.id === x.course_id);
+                return `<tr><td>${x.id}</td><td>${esc(x.class_code)}</td><td>${esc(co?.name || "")}</td><td>${x.current_student}/${x.max_student}</td><td>${x.current_student >= x.max_student ? '<span class="badge full">Đầy</span>' : '<span class="badge success">Còn chỗ</span>'}</td></tr>`;
+              })
+              .join("") +
+            `</tbody></table>`
+          : '<div class="empty">Chưa có dữ liệu lớp học.</div>';
+      }
+      $("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("ch_user");
+        location.href = "/login";
+      });
+      (async () => {
+        const raw = sessionStorage.getItem("ch_user");
+        if (!raw) {
+          toast("Vui lòng đăng nhập", "error");
+          setTimeout(() => (location.href = "/login"), 800);
+          return;
+        }
+        user = JSON.parse(raw);
+        if (user.role !== "admin") {
+          toast("Không có quyền truy cập", "error");
+          setTimeout(() => (location.href = "/dashboard"), 800);
+          return;
+        }
+        loadDash();
+      })();
+    </script>
+  </body>
+</html>

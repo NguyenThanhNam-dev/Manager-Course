@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Dashboard — CourseHub</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --text: #101828;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --success: #12b76a;
+        --danger: #f04438;
+        --warning: #f79009;
+        --radius: 16px;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 250px;
+        background: #111827;
+        color: #cbd5e1;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        flex-shrink: 0;
+      }
+      .sb-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        color: #fff;
+        font-size: 17px;
+        padding: 6px 10px;
+        margin-bottom: 20px;
+        text-decoration: none;
+      }
+      .sb-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #818cf8, #4f46e5);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #fff;
+      }
+      .sb-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 13px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 0;
+        background: none;
+        color: #cbd5e1;
+        text-align: left;
+        width: 100%;
+      }
+      .sb-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+      .sb-item.active {
+        background: var(--primary);
+        color: #fff;
+      }
+      .sb-foot {
+        margin-top: auto;
+        padding: 12px 13px;
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .main {
+        flex: 1;
+        padding: 30px 34px;
+        max-width: 1100px;
+      }
+      .page-head {
+        margin-bottom: 22px;
+      }
+      .page-head h1 {
+        margin: 0 0 5px;
+        font-size: 25px;
+      }
+      .page-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 26px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stat b {
+        display: block;
+        font-size: 26px;
+        margin-bottom: 3px;
+      }
+      .stat span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .card h4 {
+        margin: 0 0 6px;
+        font-size: 15.5px;
+      }
+      .card .sub {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-flex;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 10.5px;
+        font-weight: 750;
+      }
+      .badge.success {
+        background: #ecfdf3;
+        color: #067647;
+      }
+      .badge.warning {
+        background: #fffaeb;
+        color: #b54708;
+      }
+      .badge.full {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .badge.blue {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .badge.gray {
+        background: #f2f4f7;
+        color: #475467;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 15px;
+        font-weight: 700;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.15s;
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-outline {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #344054;
+      }
+      .btn-danger {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #f8faff;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(16, 24, 40, 0.5);
+        display: none;
+        place-items: center;
+        z-index: 100;
+      }
+      .modal.show {
+        display: grid;
+      }
+      .modal-box {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        width: min(440px, 92vw);
+        max-height: 88vh;
+        overflow: auto;
+      }
+      .modal-box h3 {
+        margin: 0 0 16px;
+      }
+      .form-row {
+        display: grid;
+        gap: 4px;
+        margin-bottom: 13px;
+      }
+      .form-row label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #344054;
+      }
+      .form-row input,
+      .form-row select {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13px;
+        outline: none;
+      }
+      .form-row input:focus,
+      .form-row select:focus {
+        border-color: var(--primary);
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #101828;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.3);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: 0.25s;
+        z-index: 999;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.error {
+        background: var(--danger);
+      }
+      .empty {
+        text-align: center;
+        padding: 42px;
+        color: var(--muted);
+      }
+      @media (max-width: 860px) {
+        .sidebar {
+          width: 70px;
+          padding: 18px 8px;
+        }
+        .sb-item span.txt {
+          display: none;
+        }
+        .sb-brand span {
+          display: none;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .main {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="sb-brand" href="/"
+        ><div class="sb-logo">C</div>
+        <span>CourseHub</span></a
+      >
+      <button class="sb-item active" data-view="dash">
+        <span>📊</span><span class="txt">Dashboard</span>
+      </button>
+      <button class="sb-item" data-view="mycourses">
+        <span>🎓</span><span class="txt">Khóa đã đăng ký</span>
+      </button>
+      <button class="sb-item" data-view="enroll">
+        <span>➕</span><span class="txt">Đăng ký lớp</span>
+      </button>
+      <button class="sb-item" data-view="attendance">
+        <span>✅</span><span class="txt">Điểm danh</span>
+      </button>
+      <button class="sb-item" data-view="profile">
+        <span>👤</span><span class="txt">Hồ sơ</span>
+      </button>
+      <div class="sb-foot">
+        <button class="sb-item" id="logoutBtn" style="padding: 8px 13px">
+          🚪 <span class="txt">Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+    <div class="main">
+      <div id="view-dash">
+        <div class="page-head">
+          <h1>Dashboard học viên</h1>
+          <p id="hello">Xin chào!</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="dMy">0</b><span>Lớp đang học</span></div>
+          <div class="stat"><b id="dPresent">0</b><span>Buổi có mặt</span></div>
+          <div class="stat"><b id="dAbsent">0</b><span>Buổi vắng</span></div>
+          <div class="stat"><b id="dRate">0%</b><span>Chuyên cần</span></div>
+        </div>
+        <h3 style="margin: 0 0 14px">Khóa học đang theo học</h3>
+        <div id="dMyCourseList"></div>
+      </div>
+      <div id="view-mycourses" style="display: none">
+        <div class="page-head">
+          <h1>Khóa đã đăng ký</h1>
+          <p>Danh sách lớp bạn đang tham gia</p>
+        </div>
+        <div id="myList"></div>
+      </div>
+      <div id="view-enroll" style="display: none">
+        <div class="page-head">
+          <h1>Đăng ký lớp học</h1>
+          <p>Chọn khóa học, sau đó chọn lớp phù hợp</p>
+        </div>
+        <div class="grid2">
+          <div>
+            <label style="font-size: 12px; font-weight: 700"
+              >Chọn khóa học</label
+            ><select
+              id="enrollCourse"
+              style="
+                width: 100%;
+                padding: 11px 12px;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                font-size: 13px;
+                margin-bottom: 16px;
+              "
+            ></select>
+          </div>
+          <div>
+            <label style="font-size: 12px; font-weight: 700">Chọn lớp</label
+            ><select
+              id="enrollClass"
+              style="
+                width: 100%;
+                padding: 11px 12px;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                font-size: 13px;
+                margin-bottom: 16px;
+              "
+            ></select>
+          </div>
+        </div>
+        <div id="enrollMsgs" style="margin-bottom: 12px; font-size: 13px"></div>
+        <button class="btn" id="enrollBtn">Đăng ký ngay</button>
+      </div>
+      <div id="view-attendance" style="display: none">
+        <div class="page-head">
+          <h1>Lịch sử điểm danh</h1>
+          <p>Chi tiết buổi học của bạn</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="aTotal">0</b><span>Tổng buổi</span></div>
+          <div class="stat"><b id="aPresent">0</b><span>Có mặt</span></div>
+          <div class="stat"><b id="aAbsent">0</b><span>Vắng</span></div>
+          <div class="stat"><b id="aRate">0%</b><span>Tỷ lệ</span></div>
+        </div>
+        <div id="attTable"></div>
+      </div>
+      <div id="view-profile" style="display: none">
+        <div class="page-head">
+          <h1>Hồ sơ cá nhân</h1>
+          <p>Thông tin tài khoản của bạn</p>
+        </div>
+        <table id="profileTable"></table>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+      const API = {
+        async req(m, u, b) {
+          const o = { method: m, credentials: "include", headers: {} };
+          if (b !== undefined) {
+            o.headers["Content-Type"] = "application/json";
+            o.body = JSON.stringify(b);
+          }
+          const r = await fetch(u, o),
+            t = await r.text();
+          let j;
+          try {
+            j = JSON.parse(t);
+          } catch {
+            j = { status: r.ok, data: t };
+          }
+          const ok = j.success === true || j.status === true || r.ok;
+          if (!ok) throw new Error(j.message || "Lỗi server");
+          return { ok, data: j.data ?? j.total ?? j, message: j.message || "" };
+        },
+        get(u) {
+          return this.req("GET", u);
+        },
+        post(u, b) {
+          return this.req("POST", u, b);
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const SHIFT = {
+        morning: "☀️ Sáng",
+        afternoon: "🌤 Chiều",
+        evening: "🌙 Tối",
+      };
+      const DAYS = { "2-4-7": "T2-T4-T7", "3-5-7": "T3-T5-T7" };
+      const toast = (m, t = "success") => {
+        const x = $("toast");
+        x.textContent = m;
+        x.className = "toast show " + t;
+        clearTimeout(x._tm);
+        x._tm = setTimeout(() => (x.className = "toast"), 3200);
+      };
+      let user, badges;
+      function badgeFor(p) {
+        return p >= 100
+          ? '<span class="badge full">Đã đủ</span>'
+          : p >= 90
+            ? '<span class="badge warning">Gần đầy</span>'
+            : '<span class="badge success">Còn chỗ</span>';
+      }
+      function switchView(v) {
+        document
+          .querySelectorAll(".sb-item")
+          .forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+        ["dash", "mycourses", "enroll", "attendance", "profile"].forEach(
+          (x) => ($("view-" + x).style.display = x === v ? "block" : "none"),
+        );
+      }
+      document.querySelectorAll(".sb-item[data-view]").forEach((b) =>
+        b.addEventListener("click", () => {
+          switchView(b.dataset.view);
+          if (b.dataset.view === "mycourses") loadMyCourses();
+          if (b.dataset.view === "enroll") initEnroll();
+          if (b.dataset.view === "attendance") loadAttendance();
+          if (b.dataset.view === "profile") loadProfile();
+        }),
+      );
+      async function loadBadges() {
+        const r = await API.get("/student-in-class/");
+        const recs = Array.isArray(r.data) ? r.data : [];
+        badges = recs.filter((s) => s.student_id === user.id);
+        $("dMy").textContent = badges.length;
+        const st = await API.get("/student-status/student/" + user.id);
+        const list = Array.isArray(st.data) ? st.data : [];
+        $("dPresent").textContent = list.length;
+        const ab = list.filter(
+          (x) => x.absent === 1 || x.absent === true,
+        ).length;
+        $("dAbsent").textContent = ab;
+        $("dRate").textContent = list.length
+          ? Math.round((1 - ab / list.length) * 100) + "%"
+          : "100%";
+        renderMyList($("dMyCourseList"));
+      }
+      async function renderMyList(el) {
+        const classes = [];
+        if (badges)
+          for (const b of badges) {
+            try {
+              classes.push(
+                (
+                  await API.get(
+                    "/class/code/" + encodeURIComponent(b.class_code),
+                  )
+                ).data,
+              );
+            } catch {}
+          }
+        if (!classes.length) {
+          el.innerHTML =
+            '<div class="empty">Bạn chưa đăng ký khóa học nào.</div>';
+          return;
+        }
+        const courseCache = {};
+        el.innerHTML = classes
+          .map((cl) => {
+            const p = cl.max_student
+              ? Math.min(
+                  100,
+                  Math.round((cl.current_student / cl.max_student) * 100),
+                )
+              : 0;
+            return `<div class="card"><div><h4>${esc(cl.class_code)}</h4><div class="sub">📅 ${DAYS[cl.day] || esc(cl.day)} · ${SHIFT[cl.shift] || esc(cl.shift)} · 🗓 ${esc(cl.start_date)} → ${esc(cl.end_date)}</div></div><div style="display:flex;gap:10px;align-items:center">${badgeFor(p)}<a class="btn btn-outline btn-sm" href="/class-detail?code=${esc(cl.class_code)}">Chi tiết</a></div></div>`;
+          })
+          .join("");
+      }
+      async function loadMyCourses() {
+        await loadBadges();
+        const el = $("myList");
+        if (!badges || !badges.length) {
+          el.innerHTML =
+            '<div class="empty">Bạn chưa đăng ký khóa học nào. <a href="/student" onclick="switchView(\'enroll\')">Đăng ký ngay</a></div>';
+          return;
+        }
+        renderMyList(el);
+      }
+      async function loadCourses() {
+        const r = await API.get("/course/courses");
+        return Array.isArray(r.data) ? r.data : [];
+      }
+      async function initEnroll() {
+        const courses = await loadCourses();
+        $("enrollCourse").innerHTML =
+          `<option value="">-- Chọn khóa học --</option>` +
+          courses
+            .map(
+              (c) =>
+                `<option value="${c.id}">${esc(c.name)} — ${(c.price ?? 0).toLocaleString("vi-VN")}đ (${c.max_student - c.current_student} chỗ)</option>`,
+            )
+            .join("");
+        $("enrollCourse").onchange = async () => {
+          const cid = $("enrollCourse").value;
+          const cl = document.getElementById("enrollClass");
+          cl.innerHTML = '<option value="">Đang tải lớp...</option>';
+          if (!cid) {
+            cl.innerHTML =
+              '<option value="">-- Chọn khóa học trước --</option>';
+            return;
+          }
+          const r = await API.get("/class/course/" + cid);
+          const list = Array.isArray(r.data) ? r.data : [];
+          $("enrollMsgs").innerHTML = "";
+          cl.innerHTML = list.length
+            ? `<option value="">-- Chọn lớp --</option>` +
+              list
+                .map(
+                  (x) =>
+                    `<option value="${esc(x.class_code)}">${esc(x.class_code)} — ${DAYS[x.day] || x.day} ${SHIFT[x.shift] || x.shift} (${x.current_student}/${x.max_student})</option>`,
+                )
+                .join("")
+            : '<option value="">Khóa này chưa có lớp</option>';
+        };
+      }
+      $("enrollBtn").addEventListener("click", async () => {
+        const cid = $("enrollCourse").value,
+          code = $("enrollClass").value;
+        $("enrollMsgs").innerHTML = "";
+        if (!cid || !code) {
+          toast("Vui lòng chọn khóa và lớp", "error");
+          return;
+        }
+        try {
+          const c = (await API.get("/course/courses/" + cid)).data;
+          const r = await API.post("/student-in-class/", {
+            student_id: user.id,
+            class_code: code,
+            fullname: user.fullname || user.username,
+          });
+          if (r.ok) {
+            toast("Đăng ký thành công! 🎉");
+            $("enrollMsgs").innerHTML =
+              `<span class="badge success">✔ Đã đăng ký lớp <b>${esc(code)}</b> khóa <b>${esc(c.name)}</b></span>`;
+            await loadBadges();
+          }
+        } catch (e) {
+          toast(e.message || "Đăng ký thất bại", "error");
+          $("enrollMsgs").innerHTML =
+            `<span class="badge full">✖ ${esc(e.message)}</span>`;
+        }
+      });
+      async function loadAttendance() {
+        const st = await API.get("/student-status/student/" + user.id);
+        const list = Array.isArray(st.data) ? st.data : [];
+        const ab = list.filter(
+          (x) => x.absent === 1 || x.absent === true,
+        ).length;
+        $("aTotal").textContent = list.length;
+        $("aPresent").textContent = list.length - ab;
+        $("aAbsent").textContent = ab;
+        $("aRate").textContent = list.length
+          ? Math.round((1 - ab / list.length) * 100) + "%"
+          : "100%";
+        $("attTable").innerHTML = list.length
+          ? `<table><thead><tr><th>ID</th><th>student_id</th><th>class_sessions_id</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody>` +
+            list
+              .map(
+                (x) =>
+                  `<tr><td>${x.id}</td><td>${x.student_id}</td><td>${x.class_sessions_id}</td><td>${x.absent === 1 || x.absent === true ? '<span class="badge full">Vắng</span>' : '<span class="badge success">Có mặt</span>'}</td><td>${esc(String(x.created_at || "").slice(0, 10))}</td></tr>`,
+              )
+              .join("") +
+            `</tbody></table>`
+          : '<div class="empty">Chưa có bản ghi điểm danh nào.</div>';
+      }
+      function loadProfile() {
+        const rows = [
+          ["Họ tên", user.fullname],
+          ["Username", user.username],
+          ["Email", user.email],
+          ["Giới tính", user.gender],
+          ["Số điện thoại", user.number_phone],
+          ["Vai trò", user.role],
+          ["Ngày tạo", String(user.created_at || "").slice(0, 10)],
+        ];
+        $("profileTable").innerHTML = rows
+          .map(
+            (r) =>
+              `<tr><td style="color:var(--muted);width:180px">${r[0]}</td><td><b>${esc(r[1] ?? "—")}</b></td></tr>`,
+          )
+          .join("");
+      }
+      $("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("ch_user");
+        location.href = "/login";
+      });
+      (async () => {
+        const raw = sessionStorage.getItem("ch_user");
+        if (!raw) {
+          toast("Vui lòng đăng nhập", "error");
+          setTimeout(() => (location.href = "/login"), 800);
+          return;
+        }
+        user = JSON.parse(raw);
+        if (user.role !== "student") {
+          toast("Không có quyền truy cập", "error");
+          setTimeout(() => (location.href = "/dashboard"), 800);
+          return;
+        }
+        $("hello").textContent =
+          "Xin chào, " + (user.fullname || user.username) + "! 👋";
+        loadBadges();
+      })();
+    </script>
+  </body>
+</html>

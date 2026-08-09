@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hồ sơ cá nhân — CourseHub</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --text: #101828;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --success: #12b76a;
+        --danger: #f04438;
+        --radius: 16px;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 250px;
+        background: #111827;
+        color: #cbd5e1;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        flex-shrink: 0;
+      }
+      .sb-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        color: #fff;
+        font-size: 17px;
+        padding: 6px 10px;
+        margin-bottom: 20px;
+        text-decoration: none;
+      }
+      .sb-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #818cf8, #4f46e5);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #fff;
+      }
+      .sb-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 13px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 0;
+        background: none;
+        color: #cbd5e1;
+        text-align: left;
+        width: 100%;
+      }
+      .sb-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+      .sb-item.active {
+        background: var(--primary);
+        color: #fff;
+      }
+      .sb-foot {
+        margin-top: auto;
+        padding: 12px 13px;
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .main {
+        flex: 1;
+        padding: 30px 34px;
+        max-width: 800px;
+        width: 100%;
+      }
+      .page-head h1 {
+        margin: 0 0 5px;
+        font-size: 25px;
+      }
+      .page-head p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin-bottom: 16px;
+      }
+      .card h2 {
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
+      .avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #818cf8, #4f46e5);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 27px;
+        font-weight: 800;
+        margin-bottom: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        margin-bottom: 4px;
+      }
+      .field div {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13.5px;
+        background: #fafbfe;
+      }
+      .badge {
+        display: inline-flex;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 10.5px;
+        font-weight: 750;
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 15px;
+        font-weight: 700;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.15s;
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-outline {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #344054;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #101828;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.3);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: 0.25s;
+        z-index: 999;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.error {
+        background: var(--danger);
+      }
+      @media (max-width: 700px) {
+        .sidebar {
+          width: 64px;
+          padding: 18px 8px;
+        }
+        .sb-item span.txt,
+        .sb-brand span {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .main {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="sb-brand" href="/"
+        ><div class="sb-logo">C</div>
+        <span>CourseHub</span></a
+      >
+      <button class="sb-item" id="backBtn">
+        <span>🏠</span><span class="txt">Trang chính</span>
+      </button>
+      <div class="sb-foot">
+        <button class="sb-item" id="logoutBtn" style="padding: 8px 13px">
+          🚪 <span class="txt">Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="page-head">
+        <h1>Hồ sơ cá nhân</h1>
+        <p id="roleHint">Thông tin tài khoản của bạn</p>
+      </div>
+      <div class="card">
+        <div class="avatar" id="avatar">?</div>
+        <h2 id="displayName">—</h2>
+        <div class="badge" id="roleBadge">—</div>
+      </div>
+      <div class="card">
+        <h2>Thông tin tài khoản</h2>
+        <div class="grid" id="infoGrid"></div>
+      </div>
+      <div class="card">
+        <h2>Tùy chọn</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <a class="btn btn-outline" id="courseLink" href="/courses"
+            >Xem khóa học</a
+          >
+          <button class="btn" id="editProfileBtn">Cập nhật thông tin</button>
+        </div>
+      </div>
+    </main>
+    <div class="toast" id="toast"></div>
+    <script>
+      const API = {
+        async req(m, u, b) {
+          const o = { method: m, credentials: "include", headers: {} };
+          if (b !== undefined) {
+            o.headers["Content-Type"] = "application/json";
+            o.body = JSON.stringify(b);
+          }
+          const r = await fetch(u, o),
+            t = await r.text();
+          let j;
+          try {
+            j = JSON.parse(t);
+          } catch {
+            j = { status: r.ok, data: t };
+          }
+          if (!(j.success === true || j.status === true || r.ok))
+            throw new Error(j.message || "Lỗi server");
+          return { data: j.data ?? j.total ?? j, message: j.message || "" };
+        },
+        get(u) {
+          return this.req("GET", u);
+        },
+        put(u, b) {
+          return this.req("PUT", u, b);
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const toast = (m, t = "success") => {
+        const x = $("toast");
+        x.textContent = m;
+        x.className = "toast show " + t;
+        clearTimeout(x._tm);
+        x._tm = setTimeout(() => (x.className = "toast"), 3200);
+      };
+      const fmtDate = (d) => {
+        if (!d) return "—";
+        const x = new Date(d);
+        return isNaN(x) ? "—" : x.toLocaleDateString("vi-VN");
+      };
+      let user;
+      function home() {
+        if (user.role === "admin") location.href = "/admin";
+        else if (user.role === "staff") location.href = "/staff";
+        else location.href = "/dashboard";
+      }
+      function render() {
+        if (!user) return;
+        $("avatar").textContent = (user.fullname || user.username || "U")
+          .charAt(0)
+          .toUpperCase();
+        $("displayName").textContent = user.fullname || user.username;
+        $("roleBadge").textContent = user.role || "—";
+        $("roleHint").textContent =
+          "Tài khoản đăng nhập với vai trò " + (user.role || "—");
+        const rows = [
+          ["ID", user.id],
+          ["Email", user.email],
+          ["Username", user.username],
+          ["Số điện thoại", user.number_phone],
+          ["Giới tính", user.gender || "—"],
+          ["Ngày tham gia", fmtDate(user.created_at)],
+        ];
+        $("infoGrid").innerHTML = rows
+          .map(
+            ([k, v]) =>
+              `<div class="field"><label>${k}</label><div>${esc(v)}</div></div>`,
+          )
+          .join("");
+      }
+      $("backBtn").addEventListener("click", home);
+      $("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("ch_user");
+        location.href = "/login";
+      });
+      $("editProfileBtn").addEventListener("click", () => {
+        toast(
+          "Chức năng sửa thông tin yêu cầu quyền admin hoặc backend hỗ trợ.",
+        );
+      });
+      (async () => {
+        const raw = sessionStorage.getItem("ch_user");
+        if (!raw) {
+          toast("Vui lòng đăng nhập", "error");
+          setTimeout(() => (location.href = "/login"), 800);
+          return;
+        }
+        user = JSON.parse(raw);
+        render();
+      })();
+    </script>
+  </body>
+</html>

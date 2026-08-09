@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard — CourseHub</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --text: #101828;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --success: #12b76a;
+        --danger: #f04438;
+        --warning: #f79009;
+        --radius: 16px;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.93);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 66px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #818cf8, #4f46e5);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #fff;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 15px;
+        font-weight: 700;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(79, 70, 229, 0.2);
+      }
+      .btn-outline {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #344054;
+      }
+      .btn-danger {
+        background: #fef3f2;
+        color: #b42318;
+      }
+      .logout {
+        border: 1px solid #fecdca;
+        background: #fff;
+        color: #b42318;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 32px 24px 70px;
+      }
+      .welcome {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        border-radius: var(--radius);
+        color: #fff;
+        padding: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .welcome h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+      }
+      .welcome p {
+        margin: 0;
+        font-size: 13px;
+        opacity: 0.85;
+      }
+      .role-badge {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        text-decoration: none;
+        color: var(--text);
+        transition: 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(16, 24, 40, 0.1);
+        border-color: var(--primary);
+      }
+      .card .icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 26px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stat b {
+        display: block;
+        font-size: 26px;
+        margin-bottom: 3px;
+      }
+      .stat span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .guard {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .cards,
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .cards,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="/"
+          ><div class="logo">C</div>
+          CourseHub</a
+        >
+        <div class="nav-links">
+          <a class="btn btn-outline" href="/courses">Khóa học</a>
+          <a class="btn logout" id="logoutBtn">Đăng xuất</a>
+        </div>
+      </nav>
+    </header>
+    <div class="container">
+      <div class="welcome">
+        <div>
+          <h1 id="hello">Xin chào! 👋</h1>
+          <p id="sub">Chào mừng đến với CourseHub</p>
+        </div>
+        <span class="role-badge" id="roleBadge">—</span>
+      </div>
+
+      <!-- Học viên (Student) -->
+      <div id="studentView">
+        <div class="stats">
+          <div class="stat">
+            <b id="sMyClasses">0</b><span>Lớp đang học</span>
+          </div>
+          <div class="stat">
+            <b id="sAttend">0</b><span>Buổi đã điểm danh</span>
+          </div>
+          <div class="stat"><b id="sAbsent">0</b><span>Buổi vắng</span></div>
+          <div class="stat">
+            <b id="sOverall">0%</b><span>Tỷ lệ chuyên cần</span>
+          </div>
+        </div>
+        <div class="cards" id="studentCards">
+          <a class="card" href="/student"
+            ><div class="icon" style="background: var(--primary-soft)">🎓</div>
+            <h3>Khóa học của tôi</h3>
+            <p>Lớp học và tiến độ đăng ký</p></a
+          >
+          <a class="card" href="/student"
+            ><div class="icon" style="background: #ecfdf3">✅</div>
+            <h3>Điểm danh</h3>
+            <p>Lịch sử chuyên cần của bạn</p></a
+          >
+          <a class="card" href="/courses"
+            ><div class="icon" style="background: #fffaeb">📚</div>
+            <h3>Khám phá khóa học</h3>
+            <p>Tìm khóa học mới phù hợp</p></a
+          >
+        </div>
+      </div>
+
+      <!-- Nhân viên (Staff) -->
+      <div id="staffView">
+        <div class="stats">
+          <div class="stat">
+            <b id="stClasses">0</b><span>Tổng lớp học</span>
+          </div>
+          <div class="stat">
+            <b id="stStudents">0</b><span>Học viên đang theo học</span>
+          </div>
+          <div class="stat"><b id="stCourses">0</b><span>Khóa học</span></div>
+          <div class="stat"><b id="stFull">0</b><span>Lớp đã đầy</span></div>
+        </div>
+        <div class="cards">
+          <a class="card" href="/staff"
+            ><div class="icon" style="background: var(--primary-soft)">🏫</div>
+            <h3>Quản lý lớp học</h3>
+            <p>Xem, tạo, sửa, xóa lớp học</p></a
+          >
+          <a class="card" href="/staff"
+            ><div class="icon" style="background: #ecfdf3">👥</div>
+            <h3>Quản lý học viên</h3>
+            <p>Ghép học viên vào lớp</p></a
+          >
+          <a class="card" href="/staff"
+            ><div class="icon" style="background: #fffaeb">📚</div>
+            <h3>Quản lý khóa học</h3>
+            <p>Xem thông tin khóa học hiện có</p></a
+          >
+          <a class="card" href="/staff"
+            ><div class="icon" style="background: #fef3f2">✅</div>
+            <h3>Điểm danh</h3>
+            <p>Quản lý trạng thái buổi học</p></a
+          >
+        </div>
+      </div>
+      <div id="roleMsg" class="guard"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+      const toast = (m, t = "success") => {
+        const x = document.getElementById("toast");
+        x.textContent = m;
+        x.className = "toast show " + t;
+        clearTimeout(x._tm);
+        x._tm = setTimeout(() => (x.className = "toast"), 3200);
+      };
+      const API = {
+        async req(m, u, b) {
+          const o = { method: m, credentials: "include", headers: {} };
+          if (b !== undefined) {
+            o.headers["Content-Type"] = "application/json";
+            o.body = JSON.stringify(b);
+          }
+          const r = await fetch(u, o),
+            t = await r.text();
+          let j;
+          try {
+            j = JSON.parse(t);
+          } catch {
+            j = { status: r.ok, data: t };
+          }
+          const ok = j.success === true || j.status === true || r.ok;
+          if (!ok) throw new Error(j.message || "Lỗi server");
+          return { ok, data: j.data ?? j.total ?? j, message: j.message || "" };
+        },
+        get(u) {
+          return this.req("GET", u);
+        },
+        post(u, b) {
+          return this.req("POST", u, b);
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      const ROLE_MAP = {
+        student: { title: "Học viên", badge: "🎓 STUDENT" },
+        staff: { title: "Nhân viên", badge: "🛠 STAFF" },
+        admin: { title: "Quản trị viên", badge: "🛡 ADMIN" },
+      };
+      const DASH_URL = {
+        student: "/student",
+        staff: "/staff",
+        admin: "/admin",
+      };
+      async function init() {
+        let user = null;
+        const raw = sessionStorage.getItem("ch_user");
+        if (raw) user = JSON.parse(raw);
+        if (!user) {
+          toast("Vui lòng đăng nhập", "error");
+          setTimeout(() => (location.href = "/login"), 900);
+          return;
+        }
+        sessionStorage.setItem("ch_user", JSON.stringify(user));
+        $("hello").textContent =
+          "Xin chào, " + (user.fullname || user.username || "bạn") + "! 👋";
+        $("sub").textContent = user.email || "Chào mừng đến với CourseHub";
+        const role = user.role || "student";
+        const rm = ROLE_MAP[role] || ROLE_MAP.student;
+        $("roleBadge").textContent = rm.badge;
+        const all = ["studentView", "staffView"].forEach(
+          (id) => ($(id).style.display = "none"),
+        );
+        if (role === "student") $("studentView").style.display = "block";
+        else if (role === "staff") $("staffView").style.display = "block";
+        else {
+          // admin
+          location.replace("/admin");
+          return;
+        }
+        if (role === "student") loadStudent(user.id);
+        if (role === "staff") loadStaff();
+      }
+      async function loadStudent(uid) {
+        try {
+          const sc = await API.get("/student-in-class/");
+          const mine = Array.isArray(sc.data)
+            ? sc.data.filter((s) => s.student_id === uid)
+            : [];
+          $("sMyClasses").textContent = mine.length;
+          const stt = await API.get("/student-status/student/" + uid);
+          const list = Array.isArray(stt.data) ? stt.data : [];
+          $("sAttend").textContent = list.length;
+          const ab = list.filter(
+            (x) => x.absent === 1 || x.absent === true,
+          ).length;
+          $("sAbsent").textContent = ab;
+          $("sOverall").textContent = list.length
+            ? Math.round((1 - ab / list.length) * 100) + "%"
+            : "100%";
+        } catch {}
+      }
+      async function loadStaff() {
+        try {
+          const [cl, co] = await Promise.all([
+            API.get("/class/"),
+            API.get("/course/courses"),
+          ]);
+          const classes = Array.isArray(cl.data) ? cl.data : [];
+          const courses = Array.isArray(co.data) ? co.data : [];
+          $("stClasses").textContent = classes.length;
+          $("stCourses").textContent = courses.length;
+          const si = await API.get("/student-in-class/");
+          const recs = Array.isArray(si.data) ? si.data : [];
+          $("stStudents").textContent = new Set(
+            recs.map((r) => r.student_id),
+          ).size;
+          $("stFull").textContent = classes.filter(
+            (c) => c.current_student >= c.max_student,
+          ).length;
+        } catch {}
+      }
+      $("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("ch_user");
+        location.href = "/login";
+      });
+      init();
+    </script>
+  </body>
+</html>
